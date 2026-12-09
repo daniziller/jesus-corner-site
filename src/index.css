@@ -237,6 +237,8 @@ img { display: block; max-width: 100%; }
 .metrics-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .metrics-tile { background: var(--white); border-radius: 24px; padding: 22px 22px 20px; min-width: 0; }
 .metrics-tile-wide { grid-column: 1 / -1; }
+.metrics-tile-premium { position: relative; }
+.metrics-tile-tag { position: absolute; top: 16px; right: 16px; font-family: var(--font); font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--bk); background: var(--terra); padding: 5px 9px; border-radius: 99px; }
 .metrics-tile-value { font-family: var(--font); font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 8px; color: var(--bk); }
 .metrics-tile-unit { font-size: 14px; font-weight: 700; letter-spacing: -.2px; color: var(--g6); }
 .metrics-tile-detail { font-size: 13px; font-weight: 600; color: var(--g4); line-height: 1.5; margin: 0; text-wrap: pretty; }
@@ -522,4 +524,5 @@ img { display: block; max-width: 100%; }
      fora sem encolher o de dentro junto quebraria a proporção. */
   .waitlist-field { flex-direction: column; }
   .metrics-tiles { grid-template-columns: 1fr; }
+  .metrics-tile-tag { position: static; display: inline-block; margin: 0 0 10px; }
 }

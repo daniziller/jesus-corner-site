@@ -406,7 +406,8 @@ function Metrics({ t }) {
       <div className="metrics-layout">
         <div className="metrics-tiles">
           {t.metricsTiles.map((tile, i) => (
-            <div key={i} className={`metrics-tile ${tile.wide ? 'metrics-tile-wide' : ''}`}>
+            <div key={i} className={`metrics-tile ${tile.wide ? 'metrics-tile-wide' : ''} ${tile.premium ? 'metrics-tile-premium' : ''}`}>
+              {tile.premium && <span className="metrics-tile-tag">{t.metricsPremiumTag}</span>}
               <p className="metrics-tile-value">
                 {tile.value} <span className="metrics-tile-unit">{tile.unit}</span>
               </p>
