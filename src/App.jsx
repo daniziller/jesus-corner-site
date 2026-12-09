@@ -309,8 +309,8 @@ function Phone({ src, alt, small }) {
   )
 }
 
-// Seção "Como funciona" (nova, redesign 1h) — os três passos do dia (Oração
-// → Leitura → Reflexão) são a ideia central do app e não apareciam em
+// Seção "Como funciona" (nova, redesign 1h) — os até quatro passos do dia (Oração
+// → Leitura → Estudo → Reflexão) são a ideia central do app e não apareciam em
 // lugar nenhum do site.
 function HowItWorks({ t }) {
   return (
