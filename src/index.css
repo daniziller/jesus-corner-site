@@ -201,7 +201,7 @@ img { display: block; max-width: 100%; }
    do body em vez do rótulo pequeno e discreto. Corrigido na etapa 6, e
    compartilhada com Recursos/Planos desde então — um lugar só pro rótulo
    pequeno em maiúsculas que se repete no topo de cada seção. */
-.how-eyebrow, .features-eyebrow, .pricing-eyebrow, .download-eyebrow, .why-eyebrow, .faq-eyebrow, .contact-eyebrow {
+.how-eyebrow, .metrics-eyebrow, .features-eyebrow, .pricing-eyebrow, .download-eyebrow, .why-eyebrow, .faq-eyebrow, .contact-eyebrow {
   display: block;
   font-family: var(--font); font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
   color: var(--g4); margin: 0 0 14px;
@@ -219,6 +219,35 @@ img { display: block; max-width: 100%; }
 .how-step-time { font-family: var(--font); font-size: 11.5px; font-weight: 700; color: var(--g4); }
 .how-step h3 { font-family: var(--font); font-size: 18px; font-weight: 800; letter-spacing: -.5px; margin: 0 0 8px; color: var(--bk); }
 .how-step p { font-size: 13.5px; font-weight: 500; color: var(--g6); line-height: 1.65; margin: 0; }
+
+/* Métricas de leitura (dezembro de 2026) — blocos brancos sobre o areia
+   (2 colunas; os "wide" ocupam as duas), o celular ao lado e as 4 regras
+   em texto puro embaixo. Laranja só na barra de capítulos. */
+.metrics {
+  max-width: var(--max-width); margin: 0 auto; width: 100%;
+  padding: clamp(40px, 6vw, 72px) 24px;
+  border-top: 1px solid var(--border);
+}
+.metrics h2 { font-family: var(--font); font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1.6px; line-height: 1.08; margin: 0 0 12px; color: var(--bk); }
+.metrics-sub { font-size: 15.5px; font-weight: 500; color: var(--g6); line-height: 1.65; margin: 0 0 36px; max-width: 600px; text-wrap: pretty; }
+.metrics-layout {
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr);
+  gap: clamp(28px, 4vw, 56px); align-items: center;
+}
+.metrics-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.metrics-tile { background: var(--white); border-radius: 24px; padding: 22px 22px 20px; min-width: 0; }
+.metrics-tile-wide { grid-column: 1 / -1; }
+.metrics-tile-value { font-family: var(--font); font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; margin: 0 0 8px; color: var(--bk); }
+.metrics-tile-unit { font-size: 14px; font-weight: 700; letter-spacing: -.2px; color: var(--g6); }
+.metrics-tile-detail { font-size: 13px; font-weight: 600; color: var(--g4); line-height: 1.5; margin: 0; text-wrap: pretty; }
+.metrics-bar { height: 8px; border-radius: 99px; background: var(--surface); margin: 6px 0 12px; overflow: hidden; }
+.metrics-bar span { display: block; height: 100%; border-radius: 99px; background: var(--or); }
+.metrics-visual { min-width: 0; display: flex; justify-content: center; }
+.metrics-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(20px, 3vw, 36px); margin: clamp(40px, 5vw, 56px) 0 0; }
+.metrics-rule { min-width: 0; border-top: 2px solid var(--bk); padding-top: 14px; }
+.metrics-rule h3 { font-family: var(--font); font-size: 15px; font-weight: 800; letter-spacing: -.3px; margin: 0 0 6px; color: var(--bk); }
+.metrics-rule p { font-size: 13.5px; font-weight: 500; color: var(--g6); line-height: 1.6; margin: 0; }
+.metrics-note { font-size: 13px; font-weight: 600; color: var(--g4); line-height: 1.6; margin: 28px 0 0; max-width: 640px; }
 
 /* Etapa 9 (Bento) — "Por que fiz o app": 2 colunas, texto solto à
    esquerda (sem cartão) + bloco terra só com o versículo à direita — era
@@ -481,6 +510,7 @@ img { display: block; max-width: 100%; }
      order; aqui volta pra ordem normal do DOM assim que o grid empilha
      em 1 coluna (mesmo breakpoint do resto da nav mobile). */
   .showcase-visual-first, .showcase-text-last { order: 0; }
+  .metrics-layout { grid-template-columns: 1fr; }
   /* .pricing-grid (Etapa 7, Bento) também não precisa de override — já
      é auto-fit(minmax(250px,1fr)), mesmo padrão do resto do redesign. */
 }
@@ -491,4 +521,5 @@ img { display: block; max-width: 100%; }
      interno de tamanho fixo (264×542, README) — encolher só a largura de
      fora sem encolher o de dentro junto quebraria a proporção. */
   .waitlist-field { flex-direction: column; }
+  .metrics-tiles { grid-template-columns: 1fr; }
 }
