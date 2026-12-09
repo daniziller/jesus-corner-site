@@ -113,7 +113,7 @@ export default function App({ initialPath } = {}) {
   }
 
   // Ordem da identidade Bento (README, "Estrutura da página"): Hero →
-  // Como funciona → Direto do app → Assistente de leitura → Recursos →
+  // Como funciona → Métricas de leitura (dezembro de 2026) → Direto do app → Assistente de leitura → Recursos →
   // Planos → Baixe onde quiser/Lista de espera → Por que fiz o app →
   // Perguntas+Contato → CTA final → Footer.
   return (
@@ -121,6 +121,7 @@ export default function App({ initialPath } = {}) {
       <Nav lang={lang} setLang={setLang} t={t} />
       <Hero t={t} lang={lang} />
       <HowItWorks t={t} />
+      <Metrics t={t} />
       <Showcase t={t} />
       <ReadingAssistant t={t} />
       <Features t={t} />
@@ -219,6 +220,7 @@ function Nav({ lang, setLang, t }) {
         </a>
         <nav className="nav-links">
           <a href="/#como">{t.navHow}</a>
+          <a href="/#metricas">{t.navMetrics}</a>
           <a href="/#recursos">{t.navFeatures}</a>
           <a href="/#planos">{t.navPricing}</a>
           <a href="/#perguntas">{t.navFaq}</a>
@@ -262,6 +264,7 @@ function Nav({ lang, setLang, t }) {
       {menuOpen && (
         <nav className="nav-mobile-menu">
           <a href="/#como" onClick={closeMenu}>{t.navHow}</a>
+          <a href="/#metricas" onClick={closeMenu}>{t.navMetrics}</a>
           <a href="/#recursos" onClick={closeMenu}>{t.navFeatures}</a>
           <a href="/#planos" onClick={closeMenu}>{t.navPricing}</a>
           <a href="/#perguntas" onClick={closeMenu}>{t.navFaq}</a>
@@ -354,11 +357,11 @@ function Showcase({ t }) {
     <section className="showcase">
       <span className="showcase-eyebrow">{t.showcaseEyebrow}</span>
       {t.showcase.map((item, i) => {
-        // Só o par do meio (progresso) inverte — imagem à esquerda no
-        // desktop, via `order` (ver index.css). No mobile (grid em 1
-        // coluna) os dois resetam pra ordem normal do DOM: texto sempre
-        // primeiro (README, "Interações e comportamento").
-        const reversed = i === 1
+        // Pares ímpares invertem — imagem à esquerda no desktop, via
+        // `order` (ver index.css). No mobile (grid em 1 coluna) resetam pra
+        // ordem normal do DOM: texto sempre primeiro (README, "Interações e
+        // comportamento").
+        const reversed = i % 2 === 1
         const hasTrailing = Boolean(item.bullets || item.link)
         return (
           <div key={i} className="showcase-row">
@@ -385,6 +388,50 @@ function Showcase({ t }) {
           </div>
         )
       })}
+    </section>
+  )
+}
+
+// Métricas de leitura (dezembro de 2026) — a seção de mais peso depois
+// de "Como funciona": blocos brancos com os números escritos do jeito do
+// Manual de Branding (só a barra de capítulos leva laranja), o print da
+// tela Minhas métricas ao lado e as regras que fazem o número só subir.
+// Sem bloco escuro aqui — o único da página continua sendo o Assistente.
+function Metrics({ t }) {
+  return (
+    <section id="metricas" className="metrics">
+      <span className="metrics-eyebrow">{t.metricsEyebrow}</span>
+      <h2>{t.metricsTitle}</h2>
+      <p className="metrics-sub">{t.metricsSubtitle}</p>
+      <div className="metrics-layout">
+        <div className="metrics-tiles">
+          {t.metricsTiles.map((tile, i) => (
+            <div key={i} className={`metrics-tile ${tile.wide ? 'metrics-tile-wide' : ''}`}>
+              <p className="metrics-tile-value">
+                {tile.value} <span className="metrics-tile-unit">{tile.unit}</span>
+              </p>
+              {tile.progress != null && (
+                <div className="metrics-bar" aria-hidden="true">
+                  <span style={{ width: `${Math.max(tile.progress, 2)}%` }} />
+                </div>
+              )}
+              <p className="metrics-tile-detail">{tile.detail}</p>
+            </div>
+          ))}
+        </div>
+        <div className="metrics-visual">
+          <Phone src={t.metricsImage} alt={t.metricsImageAlt} small />
+        </div>
+      </div>
+      <div className="metrics-rules">
+        {t.metricsRules.map((r, i) => (
+          <div key={i} className="metrics-rule">
+            <h3>{r.title}</h3>
+            <p>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p className="metrics-note">{t.metricsNote}</p>
     </section>
   )
 }
