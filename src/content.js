@@ -21,12 +21,13 @@ export const content = {
     // passo ganha um campo de tempo (time) que não existia antes — o
     // quadrado laranja mostra o número do passo, o tempo fica ao lado.
     howEyebrow: 'Como funciona',
-    howTitle: 'Três passos, todo dia',
-    howSubtitle: 'Oração, leitura e reflexão — cada um abre o próximo sozinho, sem voltar pro menu. Você escolhe o tempo de cada passo. No grátis você lê e reflete; o plano guiado completo vem com o Premium.',
+    howTitle: 'Até quatro passos, do seu jeito',
+    howSubtitle: 'Oração, leitura, estudo e reflexão — você escolhe quais fazem parte do seu dia, em que dias e quanto tempo cada um leva. Cada passo abre o próximo sozinho, sem voltar pro menu. No grátis você lê e reflete; o plano guiado completo vem com o Premium.',
     howSteps: [
       { time: '10 min', title: 'Oração', desc: 'Roteiro ACTS — Adoração, Confissão, Gratidão e Súplica — com o tempo de cada etapa. Na Súplica, seus pedidos e os do seu grupo aparecem pra você orar ali mesmo.' },
       { time: '15 min', title: 'Leitura', desc: 'O capítulo do dia, no seu ritmo — com contexto histórico, marcação de trechos e a opção de ouvir em voz alta.' },
-      { time: '5 min', title: 'Reflexão', desc: 'Feche o dia escrevendo o que Deus falou com você na leitura — ou, no Premium, respondendo três perguntas sobre o trecho: Reviver, Entender e Aplicar.' },
+      { time: '15 min', title: 'Estudo', desc: 'No Premium, um estudo guiado — Pentateuco, Cronologia, Salmos ou As Alianças de Deus — ou um montado pra você, por tema. Pode ocupar o lugar da leitura em alguns dias da semana.' },
+      { time: '5 min', title: 'Reflexão', desc: 'Feche o dia escrevendo o que Deus falou com você — ou, no Premium, respondendo três perguntas sobre o trecho: Reviver, Entender e Aplicar.' },
     ],
     // Redesign 1h — "Por que o Jesus' Corner" (era "Por que fiz o app",
     // em primeira pessoa, até 2026-12-09): propósito + origem do nome
@@ -53,7 +54,7 @@ export const content = {
     metricsSubtitle: 'Capítulos, tempo com Deus, semanas na meta, livros concluídos: o app conta tudo o que você já fez e mostra quanto falta, no seu ritmo. Nada zera. O básico é grátis; as métricas completas vêm com o Premium.',
     metricsTiles: [
       { value: '50', unit: 'capítulos lidos', detail: 'faltam 1.139 · 4,2% da Bíblia', progress: 4.2, wide: true },
-      { value: '35 h 05', unit: 'com Deus', detail: 'Somando oração, leitura e reflexão' },
+      { value: '35 h 05', unit: 'com Deus', detail: 'Somando oração, leitura, estudo e reflexão' },
       { value: '18', unit: 'semanas na meta', detail: '1 de 4 esta semana' },
       { value: '1 de 66', unit: 'livros concluídos', detail: 'Um selo por livro, do Gênesis ao Apocalipse' },
       { value: '28 min', unit: 'sessão média', detail: 'Você lê mais entre 6h e 7h', premium: true },
@@ -156,7 +157,7 @@ export const content = {
         tagline: 'ou R$270/ano · 2 meses grátis',
         items: [
           'Tudo do grátis, e mais:',
-          'Plano diário guiado: oração, leitura e reflexão',
+          'Plano diário guiado: oração, leitura, estudo e reflexão',
           'Perguntas sobre o texto e contexto de cada capítulo',
           'Estudos e planos por tema, montados pra você',
           'Biblioteca: grifos, notas e anotações de pregação',
@@ -261,12 +262,13 @@ export const content = {
     mockSessionLabel: 'The app reading screen, with the full Bible text',
     heroImage: 'screenshot-leitura-en.png',
     howEyebrow: 'How it works',
-    howTitle: 'Three steps, every day',
-    howSubtitle: 'Prayer, reading, and reflection — each one opens the next on its own, no going back to the menu. You choose how long each step takes. On the free plan you read and reflect; the full guided plan comes with Premium.',
+    howTitle: 'Up to four steps, your way',
+    howSubtitle: 'Prayer, reading, study, and reflection — you choose which ones are part of your day, on which days, and how long each one takes. Each step opens the next on its own, no going back to the menu. On the free plan you read and reflect; the full guided plan comes with Premium.',
     howSteps: [
       { time: '10 min', title: 'Prayer', desc: 'The ACTS routine — Adoration, Confession, Thanksgiving, and Supplication — with time for each step. In Supplication, your requests and your group\'s show up so you can pray for them right there.' },
       { time: '15 min', title: 'Reading', desc: "The day's chapter, at your pace — with historical context, passage highlighting, and the option to listen out loud." },
-      { time: '5 min', title: 'Reflection', desc: 'Close the day by writing what God spoke to you through the reading — or, with Premium, by answering three questions about the passage: Recall, Understand, and Apply.' },
+      { time: '15 min', title: 'Study', desc: 'With Premium, a guided study — Pentateuch, Chronology, Psalms, or The Covenants of God — or one made for you, by topic. It can take the place of reading on some days of the week.' },
+      { time: '5 min', title: 'Reflection', desc: 'Close the day by writing what God spoke to you — or, with Premium, by answering three questions about the passage: Recall, Understand, and Apply.' },
     ],
     whyEyebrow: "Why Jesus' Corner",
     whyTitle: 'The most beautiful love story ever told — and it\'s for everyone.',
@@ -278,7 +280,7 @@ export const content = {
     metricsSubtitle: "Chapters, time with God, weeks on target, books finished: the app counts everything you've done and shows what's left, at your pace. Nothing resets. The basics are free; full metrics come with Premium.",
     metricsTiles: [
       { value: '50', unit: 'chapters read', detail: '1,139 to go · 4.2% of the Bible', progress: 4.2, wide: true },
-      { value: '35 h 05', unit: 'with God', detail: 'Prayer, reading, and reflection together' },
+      { value: '35 h 05', unit: 'with God', detail: 'Prayer, reading, study, and reflection together' },
       { value: '18', unit: 'weeks on target', detail: '1 of 4 this week' },
       { value: '1 of 66', unit: 'books finished', detail: 'A seal for every book, Genesis to Revelation' },
       { value: '28 min', unit: 'average session', detail: 'You read most between 6 and 7 am', premium: true },
@@ -364,7 +366,7 @@ export const content = {
         tagline: 'or US$70/yr · 2 months free',
         items: [
           'Everything in Free, plus:',
-          'Guided daily plan: prayer, reading, and reflection',
+          'Guided daily plan: prayer, reading, study, and reflection',
           'Questions about the text and context for each chapter',
           'Topical studies and plans, made for you',
           'Library: highlights, notes, and sermon notes',

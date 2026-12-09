@@ -208,7 +208,9 @@ img { display: block; max-width: 100%; }
 }
 .how-it-works h2 { font-family: var(--font); font-size: clamp(25px, 3.4vw, 34px); font-weight: 800; letter-spacing: -1.3px; line-height: 1.1; margin: 0 0 10px; color: var(--bk); }
 .how-subtitle { font-size: 15px; font-weight: 500; color: var(--g6); line-height: 1.65; margin: 0 0 40px; max-width: 520px; }
-.how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(24px, 3vw, 40px); text-align: left; }
+.how-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); text-align: left; }
+@media (max-width: 960px) { .how-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .how-steps { grid-template-columns: 1fr; } }
 .how-step { min-width: 0; }
 .how-step-head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
 .how-step-number {
