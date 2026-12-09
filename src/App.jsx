@@ -112,14 +112,16 @@ export default function App({ initialPath } = {}) {
     )
   }
 
-  // Ordem da identidade Bento (README, "Estrutura da página"): Hero →
-  // Como funciona → Métricas de leitura (dezembro de 2026) → Direto do app → Assistente de leitura → Recursos →
-  // Planos → Baixe onde quiser/Lista de espera → Por que fiz o app →
-  // Perguntas+Contato → CTA final → Footer.
+  // Ordem da página: Hero → Por que o Jesus' Corner (subiu pra logo abaixo do
+  // primeiro print, pedido dela em 2026-12-09) → Como funciona → Métricas
+  // de leitura → Direto do app → Assistente de leitura → Recursos → Planos
+  // → Baixe onde quiser/Lista de espera → Perguntas+Contato → CTA final →
+  // Footer.
   return (
     <div className="page">
       <Nav lang={lang} setLang={setLang} t={t} />
       <Hero t={t} lang={lang} />
+      <Why t={t} />
       <HowItWorks t={t} />
       <Metrics t={t} />
       <Showcase t={t} />
@@ -127,7 +129,6 @@ export default function App({ initialPath } = {}) {
       <Features t={t} />
       <Pricing t={t} />
       <Download t={t} />
-      <Why t={t} />
       <FaqAndContact t={t} />
       <CtaFinal t={t} />
       <Footer t={t} />
