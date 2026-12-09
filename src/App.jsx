@@ -112,7 +112,7 @@ export default function App({ initialPath } = {}) {
     )
   }
 
-  // Ordem da página: Hero → Por que fiz o app (subiu pra logo abaixo do
+  // Ordem da página: Hero → Por que o Jesus' Corner (subiu pra logo abaixo do
   // primeiro print, pedido dela em 2026-12-09) → Como funciona → Métricas
   // de leitura → Direto do app → Assistente de leitura → Recursos → Planos
   // → Baixe onde quiser/Lista de espera → Perguntas+Contato → CTA final →

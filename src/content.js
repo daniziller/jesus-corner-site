@@ -28,15 +28,16 @@ export const content = {
       { time: '15 min', title: 'Leitura', desc: 'O capítulo do dia, no seu ritmo — com contexto histórico, marcação de trechos e a opção de ouvir em voz alta.' },
       { time: '5 min', title: 'Reflexão', desc: 'Feche o dia escrevendo o que Deus falou com você na leitura — ou, no Premium, respondendo três perguntas sobre o trecho: Reviver, Entender e Aplicar.' },
     ],
-    // Redesign 1h — "Por que fiz o app": propósito + origem do nome
+    // Redesign 1h — "Por que o Jesus' Corner" (era "Por que fiz o app",
+    // em primeira pessoa, até 2026-12-09): propósito + origem do nome
     // fundidos num parágrafo só, em primeira pessoa (antes eram duas seções
     // separadas, Purpose e AboutName).
     // Etapa 9 (Bento) — "Por que fiz o app": 2 colunas (texto solto +
     // bloco terra só com o versículo), sem cartão nem link no fim —
     // whyLinkText saiu (não existe no .dc.html).
-    whyEyebrow: 'Por que fiz o app',
+    whyEyebrow: 'Por que o Jesus\' Corner',
     whyTitle: 'A história de amor mais bonita já contada — e ela é pra todo mundo.',
-    whyBody: 'Criei o Jesus\' Corner porque a Bíblia conta a história de um Deus que ama, busca e nunca desiste do Seu povo — do Éden até a eternidade — e eu queria uma forma simples de voltar a essa história todo dia. O nome vem de um "quarto": um cantinho só seu, sem plateia, sem comparação, só você, a Bíblia e Deus.',
+    whyBody: 'O Jesus\' Corner existe porque a Bíblia conta a história de um Deus que ama, busca e nunca desiste do Seu povo — do Éden até a eternidade — e essa história merece um lugar no seu dia, todo dia. O nome vem de um "quarto": um cantinho só seu, sem plateia, sem comparação, só você, a Bíblia e Deus.',
     whyVerseText: 'Mas, quando orarem, cada um vá para seu quarto, feche a porta e ore a seu Pai, em segredo. Então seu Pai, que observa em segredo, os recompensará.',
     whyVerseRef: 'Mateus 6:6 · NVT',
     // Etapa 4 (Bento) — "Direto do app": 3 pares (era 5, sem cartão de
@@ -267,9 +268,9 @@ export const content = {
       { time: '15 min', title: 'Reading', desc: "The day's chapter, at your pace — with historical context, passage highlighting, and the option to listen out loud." },
       { time: '5 min', title: 'Reflection', desc: 'Close the day by writing what God spoke to you through the reading — or, with Premium, by answering three questions about the passage: Recall, Understand, and Apply.' },
     ],
-    whyEyebrow: 'Why I built this',
+    whyEyebrow: "Why Jesus' Corner",
     whyTitle: 'The most beautiful love story ever told — and it\'s for everyone.',
-    whyBody: "I built Jesus' Corner because the Bible tells the story of a God who loves, pursues, and never gives up on His people — from Eden to eternity — and I wanted a simple way to come back to that story every day. The name comes from a \"room\": a corner that's just yours, no audience, no comparison, just you, the Bible, and God.",
+    whyBody: "Jesus' Corner exists because the Bible tells the story of a God who loves, pursues, and never gives up on His people — from Eden to eternity — and that story deserves a place in your day, every day. The name comes from a \"room\": a corner that's just yours, no audience, no comparison, just you, the Bible, and God.",
     whyVerseText: 'But when you pray, go away by yourself, shut the door behind you, and pray to your Father in private. Then your Father, who sees everything, will reward you.',
     whyVerseRef: 'Matthew 6:6 · NLT',
     metricsEyebrow: 'Reading metrics',
