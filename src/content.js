@@ -12,9 +12,9 @@ export const content = {
     heroBadge: 'Disponível agora no navegador',
     heroTitle: 'Seu tempo. Sua rotina. Sua conexão com Deus.',
     heroSubtitle: 'O app pra ler a Bíblia com constância: um plano no seu ritmo, oração guiada todo dia e um tempo de qualidade só seu com Deus. A Bíblia inteira, um dia por vez.',
-    heroCtaPrimary: 'Começar agora',
+    heroCtaPrimary: 'Começar 3 dias grátis',
     heroCtaSecondary: 'Ver como funciona',
-    heroNote: 'Funciona no navegador, sem instalação. Em breve na Play Store e App Store.',
+    heroNote: 'Premium grátis por 3 dias, sem cartão. Funciona no navegador, sem instalação. Em breve na Play Store e App Store.',
     mockSessionLabel: 'Tela de leitura do app, com o texto bíblico completo',
     heroImage: 'screenshot-leitura.png',
     // Etapa 3 (Bento) — "Como funciona": texto puro, sem cartão. Cada
@@ -132,8 +132,11 @@ export const content = {
     // src/billing/storeTiers.js do app.
     // `priceUsd`/`badge` saíam: o toggle PT/EN já troca o bloco de
     // conteúdo inteiro, não precisa mostrar as duas moedas juntas.
-    pricingTitle: 'Comece de graça. Assine quando quiser.',
-    pricingSubtitle: 'Um plano pago, com tudo. Mensal ou anual — sem fidelidade, cancele quando quiser.',
+    // Teste grátis (2026-12-09): ao criar a conta, 3 dias de Premium sem
+    // cartão; no 4º dia o app volta sozinho pro grátis (ver o app,
+    // src/billing/trialMath.js). `trial` aparece como selo no cartão escuro.
+    pricingTitle: 'Experimente o Premium 3 dias grátis.',
+    pricingSubtitle: 'Sem cartão: ao criar a conta, você usa tudo do Premium por 3 dias. Depois volta para o grátis sozinho — e assina só se quiser, mensal ou anual, sem fidelidade.',
     pricingPopularTag: 'popular',
     pricingTiers: [
       {
@@ -154,6 +157,7 @@ export const content = {
         popular: true,
         price: 'R$27',
         per: '/mês',
+        trial: '3 dias grátis, sem cartão',
         tagline: 'ou R$270/ano · 2 meses grátis',
         items: [
           'Tudo do grátis, e mais:',
@@ -165,10 +169,10 @@ export const content = {
           'Bíblia em áudio, modo mãos-livres e ordem cronológica',
           'Métricas completas e a trilha na montanha',
         ],
-        cta: 'Assinar Premium',
+        cta: 'Começar 3 dias grátis',
       },
     ],
-    pricingNote: 'O pagamento é feito pela loja (Google Play / App Store) dentro do app, ou por cartão na versão web. O plano grátis não pede cartão — só criar uma conta.',
+    pricingNote: 'O teste de 3 dias não pede cartão e não vira cobrança sozinho. Se quiser continuar, o pagamento é feito pela loja (Google Play / App Store) dentro do app, ou por cartão na versão web.',
     // Etapa 8 (Bento) — "Baixe onde quiser / Lista de espera": 2 colunas
     // independentes, cada uma com seu próprio rótulo — não é mais 1
     // título de seção + cartão do Web App + linha de espera embaixo.
@@ -206,6 +210,7 @@ export const content = {
     faqTitle: 'Perguntas frequentes',
     faq: [
       { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$27/mês ou R$270/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
+      { q: 'Como funciona o teste grátis?', a: 'No fim do cadastro inicial você escolhe começar 3 dias de Premium grátis. Não pede cartão: durante os 3 dias você usa tudo do Premium, o app avisa no último dia e, no quarto, volta sozinho para o grátis — nada é cobrado. Se gostar, assina dentro do app. Seu progresso e suas anotações ficam com você nos dois casos. Por enquanto, o teste vale no navegador e no Android.' },
       { q: 'Funciona sem internet?', a: 'Sim. Leitura, áudio já ouvido e notas funcionam offline; só as perguntas sobre o texto ficam indisponíveis — e o app diz isso na hora, não depois de esperar.' },
       { q: 'Qual versão da Bíblia o app usa?', a: 'NVT em português e NLT em inglês, licenciadas via API.Bible. Trocar de versão não mexe no seu progresso. Mais versões em breve.' },
       { q: 'Meus amigos veem meu progresso?', a: 'Por padrão seu perfil é privado — só nome, foto e mensagem ficam visíveis pros seus amigos. Você pode deixá-lo público a qualquer momento, pra eles verem seu progresso também. O nível da trilha é à parte e começa escondido: se você ligar, amigos e grupos veem só o nível e a parada — pontos e desafios ficam com você.' },
@@ -232,7 +237,7 @@ export const content = {
     // Etapa 11 (Bento) — CTA final: título + nota em linha com o botão,
     // sem bloco. Seção nova, fecha a página antes do rodapé.
     ctaFinalTitle: 'Seu cantinho com Deus começa hoje.',
-    ctaFinalSub: 'Sem cartão — crie sua conta grátis e comece a ler.',
+    ctaFinalSub: 'Sem cartão — crie sua conta e use o Premium 3 dias grátis.',
     ctaFinalBtn: 'Começar a ler',
     // Etapa 12 (Bento) — Footer vira 1 linha: marca+copyright à esquerda,
     // Privacidade·Termos·Instagram à direita (era empilhado, centralizado,
@@ -256,9 +261,9 @@ export const content = {
     heroBadge: 'Available now in your browser',
     heroTitle: 'Your time. Your routine. Your connection with God.',
     heroSubtitle: "The app for reading the Bible consistently: a plan at your pace, guided prayer every day, and quality time that's just yours with God. The whole Bible, one day at a time.",
-    heroCtaPrimary: 'Get started',
+    heroCtaPrimary: 'Start 3 days free',
     heroCtaSecondary: 'See how it works',
-    heroNote: 'Works right in your browser, no install needed. Coming soon to the Play Store and App Store.',
+    heroNote: 'Premium free for 3 days, no card needed. Works right in your browser, no install needed. Coming soon to the Play Store and App Store.',
     mockSessionLabel: 'The app reading screen, with the full Bible text',
     heroImage: 'screenshot-leitura-en.png',
     howEyebrow: 'How it works',
@@ -341,8 +346,8 @@ export const content = {
       { title: 'Weekly summary', desc: 'Every Sunday, what you read, prayed, and wrote that week, in a summary that is just yours.' },
       { title: 'Portuguese and English', desc: "All content in both languages, including each book's historical context." },
     ],
-    pricingTitle: 'Start free. Subscribe whenever you want.',
-    pricingSubtitle: 'One paid plan, with everything. Monthly or yearly — no commitment, cancel anytime.',
+    pricingTitle: 'Try Premium free for 3 days.',
+    pricingSubtitle: 'No card needed: when you create your account, you get all of Premium for 3 days. Then you go back to Free on your own — and subscribe only if you want to, monthly or yearly, no commitment.',
     pricingPopularTag: 'popular',
     pricingTiers: [
       {
@@ -363,6 +368,7 @@ export const content = {
         popular: true,
         price: 'US$7',
         per: '/mo',
+        trial: '3 days free, no card',
         tagline: 'or US$70/yr · 2 months free',
         items: [
           'Everything in Free, plus:',
@@ -374,10 +380,10 @@ export const content = {
           'Natural voice, hands-free mode, and chronological order',
           'Full metrics and the mountain trail',
         ],
-        cta: 'Get Premium',
+        cta: 'Start 3 days free',
       },
     ],
-    pricingNote: "Payment goes through the store (Google Play / App Store) inside the app, or by card on the web version. The free plan doesn't need a card — just a free account.",
+    pricingNote: "The 3-day trial doesn't need a card and never turns into a charge on its own. If you want to keep Premium, payment goes through the store (Google Play / App Store) inside the app, or by card on the web version.",
     downloadEyebrow: 'Get it anywhere',
     downloadHeading: 'Already available on the web',
     downloadBody: 'No app store, no extra space on your phone — install right from your browser, with an icon on your home screen just like any other app.',
@@ -409,6 +415,7 @@ export const content = {
     faqTitle: 'Frequently asked questions',
     faq: [
       { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7/mo or US$70/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
+      { q: 'How does the free trial work?', a: 'At the end of sign-up you can choose to start 3 days of Premium for free. No card needed: for 3 days you use all of Premium, the app lets you know on the last day, and on the fourth day you go back to Free on your own — nothing is charged. If you like it, subscribe inside the app. Your progress and notes stay with you either way. For now, the trial is available in the browser and on Android.' },
       { q: 'Does it work without internet?', a: 'Yes. Reading, audio you have already listened to, and notes work offline; only questions about the text are unavailable — and the app tells you right away, not after you wait.' },
       { q: 'Which Bible version does the app use?', a: 'NLT in English and NVT in Portuguese, licensed through API.Bible. Switching versions never touches your progress. More versions coming soon.' },
       { q: 'Can my friends see my progress?', a: "By default your profile is private — only your name, photo, and bio stay visible to friends. You can make it public anytime, so they can see your progress too. Your trail level is separate and starts hidden: if you turn it on, friends and groups only see your level and stop — points and challenges stay with you." },
@@ -431,7 +438,7 @@ export const content = {
     contactSuccessSub: "Thanks for writing — we'll reply to the email you left as soon as we can.",
     contactSendAnother: 'Send another message',
     ctaFinalTitle: 'Your corner with God starts today.',
-    ctaFinalSub: 'No card needed — create your free account and start reading.',
+    ctaFinalSub: 'No card needed — create your account and get Premium free for 3 days.',
     ctaFinalBtn: 'Start reading',
     footerPrivacyLink: 'Privacy',
     footerTermsLink: 'Terms',
