@@ -495,6 +495,7 @@ function Pricing({ t }) {
             ) : (
               <span className="pricing-name">{tier.name}</span>
             )}
+            {tier.trial && <span className="pricing-trial">{tier.trial}</span>}
             <p className="pricing-price">
               {tier.price}
               {tier.per && <span className="pricing-price-unit">{tier.per}</span>}
