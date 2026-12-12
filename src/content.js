@@ -155,10 +155,10 @@ export const content = {
       {
         name: 'Premium',
         popular: true,
-        price: 'R$27',
+        price: 'R$29,90',
         per: '/mês',
         trial: '3 dias grátis, sem cartão',
-        tagline: 'ou R$270/ano · 2 meses grátis',
+        tagline: 'ou R$299,90/ano · 2 meses grátis',
         items: [
           'Tudo do grátis, e mais:',
           'Plano diário guiado: oração, leitura, estudo e reflexão',
@@ -209,7 +209,7 @@ export const content = {
     // formulário sem label visível (só placeholder, com aria-label).
     faqTitle: 'Perguntas frequentes',
     faq: [
-      { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$27/mês ou R$270/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
+      { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$29,90/mês ou R$299,90/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
       { q: 'Como funciona o teste grátis?', a: 'No fim do cadastro inicial você escolhe começar 3 dias de Premium grátis. Não pede cartão: durante os 3 dias você usa tudo do Premium, o app avisa no último dia e, no quarto, volta sozinho para o grátis — nada é cobrado. Se gostar, assina dentro do app. Seu progresso e suas anotações ficam com você nos dois casos. Por enquanto, o teste vale no navegador e no Android.' },
       { q: 'Funciona sem internet?', a: 'Sim. Leitura, áudio já ouvido e notas funcionam offline; só as perguntas sobre o texto ficam indisponíveis — e o app diz isso na hora, não depois de esperar.' },
       { q: 'Qual versão da Bíblia o app usa?', a: 'NVT em português e NLT em inglês, licenciadas via API.Bible. Trocar de versão não mexe no seu progresso. Mais versões em breve.' },
@@ -366,10 +366,10 @@ export const content = {
       {
         name: 'Premium',
         popular: true,
-        price: 'US$7',
+        price: 'US$7.99',
         per: '/mo',
         trial: '3 days free, no card',
-        tagline: 'or US$70/yr · 2 months free',
+        tagline: 'or US$79.99/yr · 2 months free',
         items: [
           'Everything in Free, plus:',
           'Guided daily plan: prayer, reading, study, and reflection',
@@ -414,7 +414,7 @@ export const content = {
     installCta: "Open Jesus' Corner",
     faqTitle: 'Frequently asked questions',
     faq: [
-      { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7/mo or US$70/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
+      { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7.99/mo or US$79.99/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
       { q: 'How does the free trial work?', a: 'At the end of sign-up you can choose to start 3 days of Premium for free. No card needed: for 3 days you use all of Premium, the app lets you know on the last day, and on the fourth day you go back to Free on your own — nothing is charged. If you like it, subscribe inside the app. Your progress and notes stay with you either way. For now, the trial is available in the browser and on Android.' },
       { q: 'Does it work without internet?', a: 'Yes. Reading, audio you have already listened to, and notes work offline; only questions about the text are unavailable — and the app tells you right away, not after you wait.' },
       { q: 'Which Bible version does the app use?', a: 'NLT in English and NVT in Portuguese, licensed through API.Bible. Switching versions never touches your progress. More versions coming soon.' },
