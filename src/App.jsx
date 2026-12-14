@@ -513,9 +513,10 @@ function Pricing({ t }) {
   )
 }
 
-// Redesign 1h — só o Web App vira cartão (já disponível); Google Play e
-// App Store viram uma linha só de lista de espera com campo de e-mail, em
-// vez de dois cartões apagados com "em breve".
+// Web e Google Play na coluna da esquerda (já disponíveis); a lista de
+// espera da direita fica só para o iPhone, até a App Store aprovar.
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.jesuscorner.app'
+
 function Download({ t }) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
@@ -538,7 +539,10 @@ function Download({ t }) {
         <span className="download-eyebrow">{t.downloadEyebrow}</span>
         <h2>{t.downloadHeading}</h2>
         <p>{t.downloadBody}</p>
-        <a href="/instalar" className="download-cta">{t.downloadCta}</a>
+        <div className="download-ctas">
+          <a href={PLAY_URL} target="_blank" rel="noreferrer" className="download-cta">{t.downloadPlayCta}</a>
+          <a href="/instalar" className="download-cta download-cta-secondary">{t.downloadCta}</a>
+        </div>
       </div>
       <div className="download-col">
         <span className="download-eyebrow">{t.waitlistEyebrow}</span>
