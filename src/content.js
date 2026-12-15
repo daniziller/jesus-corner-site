@@ -1,188 +1,11 @@
+// Textos da página que não vêm do protótipo do novo layout: onde baixar,
+// lista de espera do iPhone, guia de instalação (/instalar) e formulário de
+// contato. Os textos das seções da página inicial ficam em homeContent.js.
 export const content = {
   pt: {
-    navHow: 'Como funciona',
-    navMetrics: 'Métricas',
-    navFeatures: 'Recursos',
-    navPricing: 'Planos',
-    navFaq: 'Perguntas',
-    navContact: 'Fale Conosco',
-    navCta: 'Entrar',
-    navOpenMenu: 'Abrir menu',
-    navCloseMenu: 'Fechar menu',
-    heroBadge: 'Disponível na web e no Google Play',
-    heroTitle: 'Seu tempo. Sua rotina. Sua conexão com Deus.',
-    heroSubtitle: 'O app pra ler a Bíblia com constância: um plano no seu ritmo, oração guiada todo dia e um tempo de qualidade só seu com Deus. A Bíblia inteira, um dia por vez.',
-    heroCtaPrimary: 'Começar 3 dias grátis',
-    heroCtaSecondary: 'Ver como funciona',
-    heroNote: 'Premium grátis por 3 dias, sem cartão. Use no navegador ou baixe o app Android na Google Play. Em breve na App Store.',
-    mockSessionLabel: 'Tela de leitura do app, com o texto bíblico completo',
-    heroImage: 'screenshot-leitura.png',
-    // Etapa 3 (Bento) — "Como funciona": texto puro, sem cartão. Cada
-    // passo ganha um campo de tempo (time) que não existia antes — o
-    // quadrado laranja mostra o número do passo, o tempo fica ao lado.
-    howEyebrow: 'Como funciona',
-    howTitle: 'Até quatro passos, do seu jeito',
-    howSubtitle: 'Oração, leitura, estudo e reflexão — você escolhe quais fazem parte do seu dia, em que dias e quanto tempo cada um leva. Cada passo abre o próximo sozinho, sem voltar pro menu. No grátis você tem o plano de leitura, com meta e a leitura de cada dia, e a reflexão; o plano guiado completo vem com o Premium.',
-    howSteps: [
-      { time: '10 min', title: 'Oração', desc: 'Roteiro ACTS — Adoração, Confissão, Gratidão e Súplica — com o tempo de cada etapa. Na Súplica, seus pedidos e os do seu grupo aparecem pra você orar ali mesmo.' },
-      { time: '15 min', title: 'Leitura', desc: 'O capítulo do dia, no seu ritmo — com contexto histórico, marcação de trechos e a opção de ouvir em voz alta.' },
-      { time: '15 min', title: 'Estudo', desc: 'No Premium, um estudo guiado — Pentateuco, Cronologia, Salmos ou As Alianças de Deus — ou um montado pra você, por tema. Pode ocupar o lugar da leitura em alguns dias da semana.' },
-      { time: '5 min', title: 'Reflexão', desc: 'Feche o dia escrevendo o que Deus falou com você — ou, no Premium, respondendo três perguntas sobre o trecho: Reviver, Entender e Aplicar.' },
-    ],
-    // Redesign 1h — "Por que o Jesus' Corner" (era "Por que fiz o app",
-    // em primeira pessoa, até 2026-12-09): propósito + origem do nome
-    // fundidos num parágrafo só, em primeira pessoa (antes eram duas seções
-    // separadas, Purpose e AboutName).
-    // Etapa 9 (Bento) — "Por que fiz o app": 2 colunas (texto solto +
-    // bloco terra só com o versículo), sem cartão nem link no fim —
-    // whyLinkText saiu (não existe no .dc.html).
-    whyEyebrow: 'Por que o Jesus\' Corner',
-    whyTitle: 'A história de amor mais bonita já contada — e ela é pra todo mundo.',
-    whyBody: 'O Jesus\' Corner existe porque a Bíblia conta a história de um Deus que ama, busca e nunca desiste do Seu povo — do Éden até a eternidade — e essa história merece um lugar no seu dia, todo dia. O nome vem de um "quarto": um cantinho só seu, sem plateia, sem comparação, só você, a Bíblia e Deus.',
-    whyVerseText: 'Mas, quando orarem, cada um vá para seu quarto, feche a porta e ore a seu Pai, em segredo. Então seu Pai, que observa em segredo, os recompensará.',
-    whyVerseRef: 'Mateus 6:6 · NVT',
-    // Etapa 4 (Bento) — "Direto do app": 3 pares (era 5, sem cartão de
-    // destaque em nenhum). O par do meio (progresso) inverte a ordem
-    // (imagem à esquerda no desktop) — ver `order` em index.css/App.jsx.
-    // `body` é sempre um array (1 ou 2 parágrafos, o de progresso tem 2).
-    // Métricas de leitura (dezembro de 2026) — seção própria, logo depois
-    // de "Como funciona". Números e jeito de escrever cada um seguem o
-    // Manual de Branding v2.1 (tabela de métricas e as 8 regras); os
-    // números são os mesmos da persona dos prints (Diego).
-    metricsEyebrow: 'Métricas de leitura',
-    metricsTitle: 'Seus números só sobem.',
-    metricsSubtitle: 'Capítulos, tempo com Deus, semanas na meta, livros concluídos: o app conta tudo o que você já fez e mostra quanto falta, no seu ritmo. Nada zera. O básico é grátis; as métricas completas vêm com o Premium.',
-    metricsTiles: [
-      { value: '50', unit: 'capítulos lidos', detail: 'faltam 1.139 · 4,2% da Bíblia', progress: 4.2, wide: true },
-      { value: '35 h 05', unit: 'com Deus', detail: 'Somando oração, leitura, estudo e reflexão' },
-      { value: '18', unit: 'semanas na meta', detail: '1 de 4 esta semana' },
-      { value: '1 de 66', unit: 'livros concluídos', detail: 'Um selo por livro, do Gênesis ao Apocalipse' },
-      { value: '28 min', unit: 'sessão média', detail: 'Você lê mais entre 6h e 7h', premium: true },
-      { value: '2 anos e 1 mês', unit: 'pra ler a Bíblia inteira', detail: 'No seu ritmo atual. Se o ritmo muda, a projeção acompanha — sem cobrança.', wide: true, premium: true },
-    ],
-    metricsPremiumTag: 'Premium',
-    metricsImage: 'screenshot-metricas.png',
-    metricsImageAlt: 'Tela Minhas métricas do app: tempo com Deus, capítulos lidos, sessão média e livros concluídos',
-    metricsRules: [
-      { title: 'Nada zera', desc: 'Um dia perdido não zera nada. O app mostra que você voltou, não quantos dias você perdeu.' },
-      { title: 'Semanas, não dias seguidos', desc: 'A meta é de dias por semana, nunca uma sequência que quebra. Uma semana fraca não vira sermão.' },
-      { title: 'Ninguém compete', desc: 'A Bíblia pelos seus olhos — não pelos olhos dos outros. Sem ranking e sem comparação.' },
-      { title: 'O próximo marco à vista', desc: 'Sempre dá pra ver o que vem a seguir: o próximo selo, a próxima parada da trilha.' },
-    ],
-    metricsNote: 'No Premium: filtre por período — esta semana, 30 dias, este ano, desde o começo ou as datas que você escolher —, veja o progresso em cada bloco da Bíblia e exporte seu histórico em PDF.',
-    showcaseEyebrow: 'Direto do app',
-    // Dezembro de 2026: os pares agora são Hoje, Trilha e Mãos-livres (o
-    // progresso da Bíblia foi pra seção de Métricas; o plano do dia já está
-    // em "Como funciona" e no print do Hoje). Pares ímpares invertem.
-    showcase: [
-      {
-        image: 'screenshot-hoje.png',
-        alt: 'Tela Hoje do app: a roda da Bíblia, semanas na meta, selos, o plano do dia e a trilha',
-        title: 'Sua caminhada e o seu dia, numa tela',
-        body: ['A roda da Bíblia mostra quanto você já leu, ao lado das semanas na meta, dos dias da semana e dos selos dos livros concluídos. Logo abaixo, o plano de hoje — um toque e ele se conduz sozinho, passo a passo —, a sua trilha e o que vale pra hoje: o versículo do dia e os pedidos de oração.'],
-        bullets: ['Cada passo com o seu próprio tempo', 'Meta da semana, nunca sequência quebrada', 'Versículo do dia entre os 500 mais lidos da Bíblia'],
-      },
-      {
-        image: 'screenshot-trilha.png',
-        alt: 'Tela Sua trilha do app: a montanha com as paradas, o nível atual e os desafios da parada',
-        title: 'Uma trilha, da Partida ao Horizonte',
-        body: [
-          'Cada capítulo lido, cada minuto com Deus e cada pedido pelo qual você ora viram passos numa trilha de 12 paradas — da Partida ao Horizonte, cerca de um ano de caminhada. Em cada parada, quatro desafios: ler 80 capítulos, orar cinco dias na mesma semana.',
-          'É uma caminhada, não uma corrida: sem ranking, os pontos só sobem e você escolhe se seus amigos veem o seu nível. Vem com o Premium — e os passos contam desde o primeiro dia, então quem assina já encontra o caminho que fez.',
-        ],
-        bullets: ['12 paradas e 48 desafios', 'Ninguém compete com ninguém', 'Versículos pra caminhada, com referência'],
-      },
-      {
-        image: 'screenshot-maos.png',
-        alt: 'Tela do modo mãos-livres: oração, leitura e reflexão com o tempo de cada etapa',
-        title: 'Mãos-livres: o plano de hoje só por áudio',
-        body: ['Pro carro ou a caminhada. A voz conduz a oração, a leitura e a reflexão, uma depois da outra: um som avisa cada troca e a voz diz o que vem a seguir — não precisa tocar na tela. Você escolhe quanto tempo dura a oração e a reflexão; a leitura é a gravação da Nova Almeida Atualizada. Vem com o Premium.'],
-        link: 'recursos',
-      },
-    ],
-    showcaseLinkText: 'Ver todos os recursos',
-    // Etapa 5 (Bento) — "Assistente de leitura", seção nova (bloco escuro
-    // full-width, README item 5). Não existia antes — o chat com IA
-    // aparecia só como 1 item na grade de Recursos.
-    assistantEyebrow: 'Assistente de leitura',
-    assistantTitle: 'Pergunte sobre o texto sem sair da leitura',
-    assistantBody: 'Selecione um trecho e pergunte. A resposta sempre cita o versículo que a sustenta e indica onde ler mais — se não houver citação no próprio texto, a resposta não sai. Vem com o Premium.',
-    assistantChips: ['O que isso significa?', 'Por que sete?', 'Contexto histórico'],
-    // Etapa 6 (Bento) — "Recursos": 8 itens em texto puro, sem cartão
-    // nem ícone (eram ~20, em cartão com ícone). Item 5 (Estudos
-    // guiados) substitui "Estudo indutivo" do .dc.html — essa feature
-    // foi removida do app; decisão confirmada com ela.
-    featuresTitle: 'Tudo o que você precisa pra ler a Bíblia com constância',
-    featuresSubtitle: 'Sem complicação, sem culpa — só um passo de cada vez.',
-    features: [
-      { title: 'Plano de leitura com meta', desc: 'Escolha em quanto tempo quer ler a Bíblia inteira e em quais dias da semana: o app calcula a leitura de cada dia e recalcula nas pausas, como as férias. Grátis — na ordem da Bíblia, na cronológica (Premium) ou na que você escolher.' },
-      { title: 'A Bíblia em áudio', desc: 'No grátis, qualquer capítulo com a voz do aparelho. No Premium, a gravação da Nova Almeida Atualizada segue de capítulo em capítulo enquanto você usa o app, com timer pra dormir — e o modo mãos-livres conduz o plano inteiro por áudio.' },
-      { title: 'Pedidos de oração', desc: 'Faça seus pedidos, ore pelos do seu grupo e dos seus amigos sem sair da oração, e guarde como Deus respondeu.' },
-      { title: 'Biblioteca', desc: 'Marcações, notas de versículo, anotações de pregação e reflexões num lugar só, com busca. A Bíblia é a mesma pra todo mundo; a sua Biblioteca é só sua.' },
-      { title: 'Estudos guiados', desc: 'Quatro estudos prontos — Pentateuco, Cronologia, Salmos e As Alianças de Deus — e estudos por tema, montados pra você.' },
-      { title: 'Grupos e sala do capítulo', desc: 'Uma sala por capítulo, aberta a quem concluiu. Quem lê em grupo permanece 2,4× mais tempo.' },
-      { title: 'Selos e trilha', desc: 'Um selo por livro concluído e uma trilha de 12 paradas pela constância (Premium) — sem placar de dias perdidos.' },
-      { title: 'Resumo da semana', desc: 'Todo domingo, o que você leu, orou e anotou na semana, num resumo só seu.' },
-      { title: 'Português e inglês', desc: 'Todo o conteúdo bilíngue, incluindo o contexto histórico de cada livro.' },
-    ],
-    // Etapa 7 (Bento) — "Planos": desde 2026-11-18 são 2 cartões (Grátis e
-    // Premium, mensal ou anual — o app acabou com o "Premium + IA"), sem
-    // checkmark e sem selo flutuante — "popular" é só a palavra dentro do
-    // rótulo do cartão escuro (ver `popular` abaixo). Preços iguais aos de
-    // src/billing/storeTiers.js do app.
-    // `priceUsd`/`badge` saíam: o toggle PT/EN já troca o bloco de
-    // conteúdo inteiro, não precisa mostrar as duas moedas juntas.
-    // Teste grátis (2026-12-09): ao criar a conta, 3 dias de Premium sem
-    // cartão; no 4º dia o app volta sozinho pro grátis (ver o app,
-    // src/billing/trialMath.js). `trial` aparece como selo no cartão escuro.
-    pricingTitle: 'Experimente o Premium 3 dias grátis.',
-    pricingSubtitle: 'Sem cartão: ao criar a conta, você usa tudo do Premium por 3 dias. Depois volta para o grátis sozinho — e assina só se quiser, mensal ou anual, sem fidelidade.',
-    pricingPopularTag: 'popular',
-    pricingTiers: [
-      {
-        name: 'Grátis',
-        price: 'R$0',
-        tagline: 'Pra começar hoje, sem cartão',
-        items: [
-          'Bíblia inteira, no seu ritmo',
-          'Plano de leitura: você escolhe o prazo e o app calcula a leitura de cada dia',
-          'Ouvir o capítulo com a voz do aparelho',
-          'Reflexão livre depois de cada leitura',
-          'Versículo do dia e lembrete diário',
-          'Métricas básicas: capítulos, tempo com Deus e semanas na meta',
-        ],
-        cta: 'Criar conta grátis',
-      },
-      {
-        name: 'Premium',
-        popular: true,
-        price: 'R$29,90',
-        per: '/mês',
-        trial: '3 dias grátis, sem cartão',
-        tagline: 'ou R$299,90/ano · 2 meses grátis',
-        items: [
-          'Tudo do grátis, e mais:',
-          'Plano diário guiado: oração, leitura, estudo e reflexão',
-          'Perguntas sobre o texto e contexto de cada capítulo',
-          'Estudos e planos por tema, montados pra você',
-          'Biblioteca: grifos, notas e anotações de pregação',
-          'Comunidade: grupos, amigos e pedidos de oração',
-          'Bíblia em áudio, modo mãos-livres e ordem cronológica',
-          'Métricas completas e a trilha na montanha',
-        ],
-        cta: 'Começar 3 dias grátis',
-      },
-    ],
-    pricingNote: 'O teste de 3 dias não pede cartão e não vira cobrança sozinho. Se quiser continuar, o pagamento é feito pela loja (Google Play / App Store) dentro do app, ou por cartão na versão web.',
-    // Etapa 8 (Bento) — "Baixe onde quiser / Lista de espera": 2 colunas
-    // independentes, cada uma com seu próprio rótulo — não é mais 1
-    // título de seção + cartão do Web App + linha de espera embaixo.
-    downloadEyebrow: 'Baixe onde quiser',
-    downloadHeading: 'Já disponível na web e no Google Play',
     downloadBody: 'No Android, baixe o app na Google Play. Em qualquer celular ou computador, use direto do navegador, com ícone na tela inicial como qualquer outro app.',
     downloadPlayCta: 'Baixar na Google Play',
     downloadCta: 'Como instalar pela web',
-    waitlistEyebrow: 'Em breve no iPhone',
     waitlistText: 'O app para iPhone chega em breve à App Store. Quer ser avisado(a) assim que sair?',
     waitlistPlaceholder: 'seu@email.com',
     waitlistBtn: 'Me avisa',
@@ -206,23 +29,7 @@ export const content = {
       'Confirme tocando em "Adicionar" ou "Instalar".',
     ],
     installCta: 'Abrir o Jesus\' Corner',
-    // Etapa 10 (Bento) — "Perguntas + Fale conosco": 5 perguntas (eram
-    // 7 — "idiomas" e "versão nativa" saem, não estão no .dc.html) e
-    // formulário sem label visível (só placeholder, com aria-label).
-    faqTitle: 'Perguntas frequentes',
-    faq: [
-      { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, seguir um plano de leitura com meta (você escolhe o prazo e o app calcula a leitura de cada dia), ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$29,90/mês ou R$299,90/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
-      { q: 'Como funciona o teste grátis?', a: 'No fim do cadastro inicial você escolhe começar 3 dias de Premium grátis. Não pede cartão: durante os 3 dias você usa tudo do Premium, o app avisa no último dia e, no quarto, volta sozinho para o grátis — nada é cobrado. Se gostar, assina dentro do app. Seu plano de leitura, seu progresso e suas anotações ficam com você nos dois casos. Por enquanto, o teste vale no navegador e no Android.' },
-      { q: 'Funciona sem internet?', a: 'Sim. Leitura, áudio já ouvido e notas funcionam offline; só as perguntas sobre o texto ficam indisponíveis — e o app diz isso na hora, não depois de esperar.' },
-      { q: 'Qual versão da Bíblia o app usa?', a: 'NVT em português e NLT em inglês, licenciadas via API.Bible. Trocar de versão não mexe no seu progresso. Mais versões em breve.' },
-      { q: 'Meus amigos veem meu progresso?', a: 'Por padrão seu perfil é privado — só nome, foto e mensagem ficam visíveis pros seus amigos. Você pode deixá-lo público a qualquer momento, pra eles verem seu progresso também. O nível da trilha é à parte e começa escondido: se você ligar, amigos e grupos veem só o nível e a parada — pontos e desafios ficam com você.' },
-      { q: 'A trilha tem ranking?', a: 'Não. A trilha é uma caminhada sua: ninguém compete com ninguém, não existe placar entre pessoas e os pontos só sobem — um dia perdido não tira nada do que você já andou. A trilha vem com o Premium.' },
-      { q: 'Tem restrição de idade?', a: 'Sim, o app é destinado a maiores de 18 anos — você confirma isso ao criar a conta.' },
-    ],
-    contactTitle: 'Dúvida, sugestão ou algo quebrado?',
     contactSubtitle: 'Escreva pra gente — respondemos no e-mail que você deixar.',
-    // Sem label visível nos campos (só placeholder) — esses 3 viram o
-    // aria-label de cada input, igual ao .dc.html.
     contactNameLabel: 'Nome',
     contactNamePlaceholder: 'Seu nome',
     contactEmailLabel: 'E-mail',
@@ -236,169 +43,17 @@ export const content = {
     contactSuccessTitle: 'Mensagem enviada!',
     contactSuccessSub: 'Obrigado por escrever — vamos responder no e-mail que você deixou assim que possível.',
     contactSendAnother: 'Enviar outra mensagem',
-    // Etapa 11 (Bento) — CTA final: título + nota em linha com o botão,
-    // sem bloco. Seção nova, fecha a página antes do rodapé.
-    ctaFinalTitle: 'Seu cantinho com Deus começa hoje.',
-    ctaFinalSub: 'Sem cartão — crie sua conta e use o Premium 3 dias grátis.',
-    ctaFinalBtn: 'Começar a ler',
-    // Etapa 12 (Bento) — Footer vira 1 linha: marca+copyright à esquerda,
-    // Privacidade·Termos·Instagram à direita (era empilhado, centralizado,
-    // com tagline e o Instagram só como ícone). footerTagline sai — não
-    // existe no .dc.html.
-    footerPrivacyLink: 'Privacidade',
-    footerTermsLink: 'Termos',
-    footerInstagramText: 'Instagram',
-    footerRights: 'Todos os direitos reservados',
   },
   en: {
-    navHow: 'How it works',
-    navMetrics: 'Metrics',
-    navFeatures: 'Features',
-    navPricing: 'Pricing',
-    navFaq: 'FAQ',
-    navContact: 'Contact',
-    navCta: 'Sign in',
-    navOpenMenu: 'Open menu',
-    navCloseMenu: 'Close menu',
-    heroBadge: 'Available on the web and Google Play',
-    heroTitle: 'Your time. Your routine. Your connection with God.',
-    heroSubtitle: "The app for reading the Bible consistently: a plan at your pace, guided prayer every day, and quality time that's just yours with God. The whole Bible, one day at a time.",
-    heroCtaPrimary: 'Start 3 days free',
-    heroCtaSecondary: 'See how it works',
-    heroNote: 'Premium free for 3 days, no card needed. Use it in your browser or get the Android app on Google Play. Coming soon to the App Store.',
-    mockSessionLabel: 'The app reading screen, with the full Bible text',
-    heroImage: 'screenshot-leitura-en.png',
-    howEyebrow: 'How it works',
-    howTitle: 'Up to four steps, your way',
-    howSubtitle: 'Prayer, reading, study, and reflection — you choose which ones are part of your day, on which days, and how long each one takes. Each step opens the next on its own, no going back to the menu. On the free plan you get the reading plan, with a goal and the reading for each day, plus reflection; the full guided plan comes with Premium.',
-    howSteps: [
-      { time: '10 min', title: 'Prayer', desc: 'The ACTS routine — Adoration, Confession, Thanksgiving, and Supplication — with time for each step. In Supplication, your requests and your group\'s show up so you can pray for them right there.' },
-      { time: '15 min', title: 'Reading', desc: "The day's chapter, at your pace — with historical context, passage highlighting, and the option to listen out loud." },
-      { time: '15 min', title: 'Study', desc: 'With Premium, a guided study — Pentateuch, Chronology, Psalms, or The Covenants of God — or one made for you, by topic. It can take the place of reading on some days of the week.' },
-      { time: '5 min', title: 'Reflection', desc: 'Close the day by writing what God spoke to you — or, with Premium, by answering three questions about the passage: Recall, Understand, and Apply.' },
-    ],
-    whyEyebrow: "Why Jesus' Corner",
-    whyTitle: 'The most beautiful love story ever told — and it\'s for everyone.',
-    whyBody: "Jesus' Corner exists because the Bible tells the story of a God who loves, pursues, and never gives up on His people — from Eden to eternity — and that story deserves a place in your day, every day. The name comes from a \"room\": a corner that's just yours, no audience, no comparison, just you, the Bible, and God.",
-    whyVerseText: 'But when you pray, go away by yourself, shut the door behind you, and pray to your Father in private. Then your Father, who sees everything, will reward you.',
-    whyVerseRef: 'Matthew 6:6 · NLT',
-    metricsEyebrow: 'Reading metrics',
-    metricsTitle: 'Your numbers only go up.',
-    metricsSubtitle: "Chapters, time with God, weeks on target, books finished: the app counts everything you've done and shows what's left, at your pace. Nothing resets. The basics are free; full metrics come with Premium.",
-    metricsTiles: [
-      { value: '50', unit: 'chapters read', detail: '1,139 to go · 4.2% of the Bible', progress: 4.2, wide: true },
-      { value: '35 h 05', unit: 'with God', detail: 'Prayer, reading, study, and reflection together' },
-      { value: '18', unit: 'weeks on target', detail: '1 of 4 this week' },
-      { value: '1 of 66', unit: 'books finished', detail: 'A seal for every book, Genesis to Revelation' },
-      { value: '28 min', unit: 'average session', detail: 'You read most between 6 and 7 am', premium: true },
-      { value: '2 years, 1 month', unit: 'to read the whole Bible', detail: 'At your current pace. If your pace changes, the projection follows — no pressure.', wide: true, premium: true },
-    ],
-    metricsPremiumTag: 'Premium',
-    metricsImage: 'screenshot-metricas-en.png',
-    metricsImageAlt: "The app's My metrics screen: time with God, chapters read, average session, and books finished",
-    metricsRules: [
-      { title: 'Nothing resets', desc: 'A missed day resets nothing. The app shows that you came back, not how many days you missed.' },
-      { title: 'Weeks, not streaks', desc: 'Your goal is days per week, never a streak that breaks. A weak week never turns into a sermon.' },
-      { title: 'Nobody competes', desc: "The Bible through your eyes — not through anyone else's. No ranking, no comparison." },
-      { title: 'The next milestone in sight', desc: "You can always see what's next: the next seal, the next stop on your trail." },
-    ],
-    metricsNote: 'With Premium: filter by period — this week, 30 days, this year, since the beginning, or the dates you choose —, see your progress in each section of the Bible, and export your history as a PDF.',
-    showcaseEyebrow: 'Straight from the app',
-    showcase: [
-      {
-        image: 'screenshot-hoje-en.png',
-        alt: "The app's Today screen: the Bible wheel, weeks on target, seals, today's plan, and the trail",
-        title: 'Your journey and your day, on one screen',
-        body: ["The Bible wheel shows how much you've read, next to your weeks on target, this week's days, and the seals for the books you've finished. Right below, today's plan — one tap and it runs on its own, step by step —, your trail, and what's for today: the verse of the day and prayer requests."],
-        bullets: ['Each step keeps its own time', 'A weekly goal, never a broken streak', 'A verse of the day from the 500 most-read in the Bible'],
-      },
-      {
-        image: 'screenshot-trilha-en.png',
-        alt: "The app's Your trail screen: the mountain with its stops, the current level, and the stop's challenges",
-        title: 'One trail, from the Trailhead to the Horizon',
-        body: [
-          'Every chapter you read, every minute with God, and every request you pray for become steps on a trail with 12 stops — from the Trailhead to the Horizon, about a year of walking. At each stop, four challenges: read 80 chapters, pray five days in the same week.',
-          "It's a walk, not a race: no ranking, points only go up, and you choose whether your friends see your level. It comes with Premium — and your steps count from day one, so when you subscribe you find the ground you've already covered.",
-        ],
-        bullets: ['12 stops and 48 challenges', 'Nobody competes with anybody', 'Verses for the journey, with references'],
-      },
-      {
-        image: 'screenshot-maos-en.png',
-        alt: 'The hands-free mode screen: prayer, reading, and reflection with the time for each step',
-        title: "Hands-free: today's plan by audio alone",
-        body: ["For the car or a walk. The voice guides prayer, reading, and reflection, one after the other: a chime marks each change and the voice tells you what's next — no need to touch the screen. You choose how long prayer and reflection last; the reading uses a natural audiobook voice. Comes with Premium."],
-        link: 'recursos',
-      },
-    ],
-    showcaseLinkText: 'See all features',
-    assistantEyebrow: 'Reading assistant',
-    assistantTitle: 'Ask about the text without leaving your reading',
-    assistantBody: "Select a passage and ask. The answer always cites the verse behind it and points to where to read more — if there's no citation in the text itself, no answer comes back. Comes with Premium.",
-    assistantChips: ['What does this mean?', 'Why seven?', 'Historical context'],
-    featuresTitle: 'Everything you need to read the Bible consistently',
-    featuresSubtitle: 'No complications, no guilt — just one step at a time.',
-    features: [
-      { title: 'Reading plan with a goal', desc: "Choose how long you want to take to read the whole Bible and on which days of the week: the app works out each day's reading and recalculates around breaks, like vacations. Free — in Bible order, chronological order (Premium), or the order you choose." },
-      { title: 'Listen out loud', desc: "Any chapter with your device's voice on the free plan. With Premium, a natural audiobook voice and hands-free mode, which guides your whole plan by audio." },
-      { title: 'Prayer requests', desc: "Share your requests, pray for your group's and your friends' without leaving your prayer, and keep a record of how God answered." },
-      { title: 'Library', desc: 'Highlights, verse notes, sermon notes, and reflections in one place, with search. The Bible is the same for everyone; your Library is yours alone.' },
-      { title: 'Guided studies', desc: 'Four ready-made studies — Pentateuch, Chronology, Psalms, and The Covenants of God — plus topical studies made for you.' },
-      { title: 'Groups and chapter rooms', desc: 'A room for each chapter, open to anyone who finished it. Reading in a group keeps you reading 2.4× longer.' },
-      { title: 'Seals and trail', desc: 'A seal for every book you finish and a 12-stop trail for consistency (Premium) — no scoreboard of missed days.' },
-      { title: 'Weekly summary', desc: 'Every Sunday, what you read, prayed, and wrote that week, in a summary that is just yours.' },
-      { title: 'Portuguese and English', desc: "All content in both languages, including each book's historical context." },
-    ],
-    pricingTitle: 'Try Premium free for 3 days.',
-    pricingSubtitle: 'No card needed: when you create your account, you get all of Premium for 3 days. Then you go back to Free on your own — and subscribe only if you want to, monthly or yearly, no commitment.',
-    pricingPopularTag: 'popular',
-    pricingTiers: [
-      {
-        name: 'Free',
-        price: 'US$0',
-        tagline: 'To start today, no card needed',
-        items: [
-          'The whole Bible, at your pace',
-          "Reading plan: you pick the deadline and the app works out each day's reading",
-          "Listen to the chapter with your device's voice",
-          'Free reflection after each reading',
-          'Verse of the day and a daily reminder',
-          'Basic metrics: chapters, time with God, and weeks on target',
-        ],
-        cta: 'Create free account',
-      },
-      {
-        name: 'Premium',
-        popular: true,
-        price: 'US$7.99',
-        per: '/mo',
-        trial: '3 days free, no card',
-        tagline: 'or US$79.99/yr · 2 months free',
-        items: [
-          'Everything in Free, plus:',
-          'Guided daily plan: prayer, reading, study, and reflection',
-          'Questions about the text and context for each chapter',
-          'Topical studies and plans, made for you',
-          'Library: highlights, notes, and sermon notes',
-          'Community: groups, friends, and prayer requests',
-          'Natural voice, hands-free mode, and chronological order',
-          'Full metrics and the mountain trail',
-        ],
-        cta: 'Start 3 days free',
-      },
-    ],
-    pricingNote: "The 3-day trial doesn't need a card and never turns into a charge on its own. If you want to keep Premium, payment goes through the store (Google Play / App Store) inside the app, or by card on the web version.",
-    downloadEyebrow: 'Get it anywhere',
-    downloadHeading: 'Already on the web and Google Play',
     downloadBody: 'On Android, get the app on Google Play. On any phone or computer, use it right from your browser, with an icon on your home screen just like any other app.',
     downloadPlayCta: 'Get it on Google Play',
     downloadCta: 'Install from the web',
-    waitlistEyebrow: 'Coming soon to iPhone',
-    waitlistText: "The iPhone app is coming soon to the App Store. Want us to let you know when it's out?",
+    waitlistText: 'The iPhone app is coming soon to the App Store. Want us to let you know when it\'s out?',
     waitlistPlaceholder: 'you@email.com',
     waitlistBtn: 'Notify me',
     waitlistSending: 'Sending...',
-    waitlistSuccess: "Done! We'll let you know as soon as the iPhone app is on the App Store.",
-    waitlistError: "Couldn't register right now. Try again in a moment.",
+    waitlistSuccess: 'Done! We\'ll let you know as soon as the iPhone app is on the App Store.',
+    waitlistError: 'Couldn\'t register right now. Try again in a moment.',
     installTitle: 'Install Jesus\' Corner on your phone',
     installSubtitle: 'No app store, no extra space on your phone — it works straight from your browser, with an icon on your home screen just like any other app.',
     installIosTitle: 'On iPhone (Safari)',
@@ -415,19 +70,8 @@ export const content = {
       'Tap "Add to Home screen" (or "Install app", if that shows up instead).',
       'Confirm by tapping "Add" or "Install".',
     ],
-    installCta: "Open Jesus' Corner",
-    faqTitle: 'Frequently asked questions',
-    faq: [
-      { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, follow a reading plan with a goal (you pick the deadline and the app works out the reading for each day), listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7.99/mo or US$79.99/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
-      { q: 'How does the free trial work?', a: 'At the end of sign-up you can choose to start 3 days of Premium for free. No card needed: for 3 days you use all of Premium, the app lets you know on the last day, and on the fourth day you go back to Free on your own — nothing is charged. If you like it, subscribe inside the app. Your reading plan, progress and notes stay with you either way. For now, the trial is available in the browser and on Android.' },
-      { q: 'Does it work without internet?', a: 'Yes. Reading, audio you have already listened to, and notes work offline; only questions about the text are unavailable — and the app tells you right away, not after you wait.' },
-      { q: 'Which Bible version does the app use?', a: 'NLT in English and NVT in Portuguese, licensed through API.Bible. Switching versions never touches your progress. More versions coming soon.' },
-      { q: 'Can my friends see my progress?', a: "By default your profile is private — only your name, photo, and bio stay visible to friends. You can make it public anytime, so they can see your progress too. Your trail level is separate and starts hidden: if you turn it on, friends and groups only see your level and stop — points and challenges stay with you." },
-      { q: 'Does the trail have a leaderboard?', a: "No. The trail is your own walk: nobody competes with anybody, there's no scoreboard between people, and points only go up — a missed day takes nothing away from how far you've come. The trail comes with Premium." },
-      { q: 'Is there an age requirement?', a: "Yes, the app is intended for people 18 and older — you confirm this when creating your account." },
-    ],
-    contactTitle: 'Questions, feedback, or something broken?',
-    contactSubtitle: "Write to us — we'll reply to the email you leave.",
+    installCta: 'Open Jesus\' Corner',
+    contactSubtitle: 'Write to us — we\'ll reply to the email you leave.',
     contactNameLabel: 'Name',
     contactNamePlaceholder: 'Your name',
     contactEmailLabel: 'Email',
@@ -435,18 +79,11 @@ export const content = {
     contactMessageLabel: 'Message',
     contactMessagePlaceholder: 'Write your message...',
     contactRequiredError: 'Fill in your name, email, and message before sending.',
-    contactError: "Couldn't send your message right now. Try again in a moment.",
+    contactError: 'Couldn\'t send your message right now. Try again in a moment.',
     contactSubmitBtn: 'Send message',
     contactSending: 'Sending...',
     contactSuccessTitle: 'Message sent!',
-    contactSuccessSub: "Thanks for writing — we'll reply to the email you left as soon as we can.",
+    contactSuccessSub: 'Thanks for writing — we\'ll reply to the email you left as soon as we can.',
     contactSendAnother: 'Send another message',
-    ctaFinalTitle: 'Your corner with God starts today.',
-    ctaFinalSub: 'No card needed — create your account and get Premium free for 3 days.',
-    ctaFinalBtn: 'Start reading',
-    footerPrivacyLink: 'Privacy',
-    footerTermsLink: 'Terms',
-    footerInstagramText: 'Instagram',
-    footerRights: 'All rights reserved',
   },
 }
