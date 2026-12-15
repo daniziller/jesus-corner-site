@@ -748,19 +748,25 @@ button.faq-contact { background: none; border: 0; color: inherit; cursor: pointe
 .availability-dot { flex: 0 0 5px; }
 @media (max-width: 760px) { .closing-availability { align-items: flex-start; text-align: left; } .availability-dot { margin-top: 7px; } }
 
-/* Abertura: "Comece a sua conta" + selos das lojas */
-.hero-start-label { margin: 0 0 5px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
-.hero-start-trial { margin: 0 0 16px; font-size: 14.5px; line-height: 1.45; color: rgba(26, 23, 20, .72); }
-.hero-start-trial strong { font-weight: 700; color: var(--orange-deep); }
-.hero-stores { display: flex; flex-wrap: wrap; gap: 12px; }
-.store-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 24px 8px 18px; border-radius: 15px; background: var(--ink); color: #fff; transition: transform .3s var(--ease), background .3s, box-shadow .3s; }
-.store-badge:hover { transform: translateY(-2px); background: var(--orange-deep); box-shadow: 0 10px 25px rgba(234, 100, 45, .17); }
+/* Abertura: "Crie a sua conta" + 3 dias grátis do Premium + selos das lojas */
+.hero-start { max-width: 520px; padding-top: 22px; border-top: 1px solid var(--border); }
+.hero-start-title { margin: 0; font-family: var(--display); font-size: 29px; line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
+.hero-start-points { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 20px; padding: 0; }
+.hero-start-points li { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: #55534d; }
+.hero-start-points li svg { flex: 0 0 auto; width: 19px; height: 19px; padding: 3.5px; border-radius: 50%; background: rgba(240, 102, 43, .14); color: var(--orange-deep); }
+.hero-start-points li.is-strong { font-weight: 700; color: var(--ink); }
+.hero-stores { display: flex; flex-wrap: wrap; gap: 10px; }
+.store-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 28px 8px 22px; border-radius: 100px; background: var(--ink); color: #fff; border: 1px solid var(--ink); transition: transform .3s var(--ease), background .3s, border-color .3s, color .3s, box-shadow .3s; }
+.store-badge:hover { transform: translateY(-2px); background: var(--orange-deep); border-color: var(--orange-deep); box-shadow: 0 10px 25px rgba(234, 100, 45, .17); }
 .store-badge svg { flex: 0 0 auto; }
 .store-badge small { display: block; font-size: 10px; font-weight: 500; line-height: 1.25; opacity: .78; white-space: nowrap; }
 .store-badge strong { display: block; font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.store-badge-light { background: transparent; color: var(--ink); border-color: rgba(26, 23, 20, .28); }
+.store-badge-light small { opacity: .68; }
+.store-badge-light:hover { color: #fff; }
 .hero-discover { margin-top: 14px; min-height: 44px; }
 @media (max-width: 760px) {
-  .hero-stores { gap: 10px; }
+  .hero-start-title { font-size: 26px; }
   .store-badge { flex: 1 1 0; min-width: 0; padding: 8px 12px 8px 13px; gap: 10px; }
   .hero-discover { margin-top: 10px; }
 }
