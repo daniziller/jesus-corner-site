@@ -14,7 +14,7 @@ export const home = {
       desc: 'Um tempo só seu com Deus. Bíblia, oração e reflexão em uma rotina leve, possível e feita para a vida real.',
       visualLabel: "Demonstração ilustrativa da tela inicial do Jesus' Corner",
       mockLabel: 'Prévia ilustrativa do aplicativo',
-      playTop: 'Disponível na', appleTop: 'Em breve na',
+      startLabel: 'Comece a sua conta', playTop: 'Disponível na', appleTop: 'App Store em breve', appleMain: 'Usar pela web',
     },
     phone: {
       hello: 'Bom dia, você', date: 'Um novo dia para recomeçar', percent: '4,2%', bible: 'da Bíblia', yourBible: 'SUA BÍBLIA', chapters: '50 de 1.189 capítulos', progress: 'Um capítulo de cada vez',
@@ -94,7 +94,7 @@ export const home = {
       desc: 'A moment of your own with God. Scripture, prayer and reflection in a gentle routine that fits real life.',
       visualLabel: "Illustrative preview of the Jesus' Corner home screen",
       mockLabel: 'Illustrative app preview',
-      playTop: 'Get it on', appleTop: 'Coming soon on the',
+      startLabel: 'Start your account', playTop: 'Get it on', appleTop: 'App Store coming soon', appleMain: 'Use on the web',
     },
     phone: {
       hello: 'Good morning, you', date: 'A new day to begin again', percent: '4.2%', bible: 'of the Bible', yourBible: 'YOUR BIBLE', chapters: '50 of 1,189 chapters', progress: 'One chapter at a time',
