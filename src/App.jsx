@@ -357,6 +357,7 @@ function Hero({ h }) {
               pela web. Quando a Apple aprovar, vira link pra loja. */}
           <div className="hero-start reveal">
             <p className="hero-start-label">{h.hero.startLabel}</p>
+            <p className="hero-start-trial">{h.hero.trialLead}<strong>{h.hero.trialStrong}</strong>{h.hero.trialRest}</p>
             <div className="hero-stores">
               <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
                 <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />

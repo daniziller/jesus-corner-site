@@ -749,7 +749,9 @@ button.faq-contact { background: none; border: 0; color: inherit; cursor: pointe
 @media (max-width: 760px) { .closing-availability { align-items: flex-start; text-align: left; } .availability-dot { margin-top: 7px; } }
 
 /* Abertura: "Comece a sua conta" + selos das lojas */
-.hero-start-label { margin: 0 0 13px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.hero-start-label { margin: 0 0 5px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
+.hero-start-trial { margin: 0 0 16px; font-size: 14.5px; line-height: 1.45; color: rgba(26, 23, 20, .72); }
+.hero-start-trial strong { font-weight: 700; color: var(--orange-deep); }
 .hero-stores { display: flex; flex-wrap: wrap; gap: 12px; }
 .store-badge { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 24px 8px 18px; border-radius: 15px; background: var(--ink); color: #fff; transition: transform .3s var(--ease), background .3s, box-shadow .3s; }
 .store-badge:hover { transform: translateY(-2px); background: var(--orange-deep); box-shadow: 0 10px 25px rgba(234, 100, 45, .17); }
