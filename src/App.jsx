@@ -7,7 +7,7 @@ import { termsContent } from './termsContent'
 import { deleteAccountContent } from './deleteAccountContent'
 import { detectLanguageFromIp } from './langDetect'
 import { submitContactMessage, submitWaitlistSignup } from './lib/supabaseClient'
-import { useAppUrl, recordCampaignVisit } from './lib/campaign'
+import { useAppUrl, usePlayUrl, recordCampaignVisit } from './lib/campaign'
 
 const LANG_KEY = 'jc_site_lang'
 
@@ -178,7 +178,6 @@ function InstallGuide({ t, lang }) {
   )
 }
 
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.jesuscorner.app'
 const INSTAGRAM_URL = 'https://www.instagram.com/jesuscorner.app/'
 const CONTACT_EMAIL = 'info@jesuscorner.app'
 
@@ -342,6 +341,7 @@ function SiteHeader({ lang, setLang, h }) {
 
 function Hero({ h }) {
   const appUrl = useAppUrl()
+  const playUrl = usePlayUrl()
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero-glow" aria-hidden="true" />
@@ -363,7 +363,7 @@ function Hero({ h }) {
               ))}
             </ul>
             <div className="hero-stores">
-              <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+              <a className="store-badge" href={playUrl} target="_blank" rel="noopener noreferrer">
                 <Play size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
               </a>
@@ -621,6 +621,7 @@ function Pricing({ h }) {
 // Web e Google Play no cartão da esquerda (já disponíveis); o da direita é a
 // lista de espera do iPhone, até a App Store aprovar.
 function Download({ t, h }) {
+  const playUrl = usePlayUrl()
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
@@ -649,7 +650,7 @@ function Download({ t, h }) {
             <h3>{d.nowTitle}</h3>
             <p>{t.downloadBody}</p>
             <div className="download-actions">
-              <a className="price-button price-button-premium" href={PLAY_URL} target="_blank" rel="noopener noreferrer"><span>{t.downloadPlayCta}</span><span aria-hidden="true">↗</span></a>
+              <a className="price-button price-button-premium" href={playUrl} target="_blank" rel="noopener noreferrer"><span>{t.downloadPlayCta}</span><span aria-hidden="true">↗</span></a>
               <a className="price-button" href="/instalar"><span>{t.downloadCta}</span><span aria-hidden="true">↗</span></a>
             </div>
           </article>
@@ -791,6 +792,7 @@ function Closing({ h }) {
 
 function Footer({ h }) {
   const appUrl = useAppUrl()
+  const playUrl = usePlayUrl()
   const f = h.footer
   return (
     <footer className="site-footer">
@@ -811,7 +813,7 @@ function Footer({ h }) {
             </div>
             <div>
               <span>{f.find}</span>
-              <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+              <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play ↗</a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
               <a href={`mailto:${CONTACT_EMAIL}`}>{f.email} ↗</a>
               <a href={appUrl} target="_blank" rel="noopener noreferrer">{f.web} ↗</a>
