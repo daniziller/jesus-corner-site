@@ -8,8 +8,8 @@ import { termsContent } from './termsContent'
 import { deleteAccountContent } from './deleteAccountContent'
 import { detectLanguageFromIp } from './langDetect'
 import { submitContactMessage, submitWaitlistSignup } from './lib/supabaseClient'
+import { useAppUrl, recordCampaignVisit } from './lib/campaign'
 
-const APP_URL = 'https://app.jesuscorner.app'
 const LANG_KEY = 'jc_site_lang'
 
 // Título da aba por rota+idioma. O HTML pré-renderizado (scripts/
@@ -53,6 +53,10 @@ export default function App({ initialPath } = {}) {
     if (typeof localStorage === 'undefined') return 'pt'
     return localStorage.getItem(LANG_KEY) ?? 'pt'
   })
+
+  // Chegou por um link de anúncio (?c=VD01)? Soma a visita daquele código
+  // (lib/campaign.js) — uma vez por aba, sem identificar ninguém.
+  useEffect(() => { recordCampaignVisit() }, [])
 
   // Só detecta por IP se a pessoa nunca escolheu um idioma manualmente
   // aqui no site — uma escolha explícita (o toggle PT/EN, ou um ?lang= vindo
@@ -162,6 +166,7 @@ function LegalPage({ lang, content }) {
 // sempre (sem detectar o aparelho), pra funcionar igual pra quem compartilha
 // o link com alguém de outro sistema.
 function InstallGuide({ t, lang }) {
+  const appUrl = useAppUrl()
   return (
     <section className="legal">
       <div className="legal-inner">
@@ -183,7 +188,7 @@ function InstallGuide({ t, lang }) {
           </ol>
         </div>
 
-        <a href={APP_URL} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg install-cta">
+        <a href={appUrl} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg install-cta">
           {t.installCta}
         </a>
       </div>
@@ -206,6 +211,7 @@ function BrandMark() {
 }
 
 function Nav({ lang, setLang, t }) {
+  const appUrl = useAppUrl()
   const [menuOpen, setMenuOpen] = useState(false)
 
   // Fecha o menu ao trocar de idioma ou ao navegar por um link — sem isso
@@ -245,7 +251,7 @@ function Nav({ lang, setLang, t }) {
               EN
             </button>
           </div>
-          <a href={APP_URL} target="_blank" rel="noreferrer" className="nav-cta">
+          <a href={appUrl} target="_blank" rel="noreferrer" className="nav-cta">
             {t.navCta}
           </a>
           {/* Só aparece em telas ≤860px (ver CSS) — abaixo desse ponto
@@ -479,6 +485,7 @@ function Features({ t }) {
 }
 
 function Pricing({ t }) {
+  const appUrl = useAppUrl()
   return (
     <section id="planos" className="pricing">
       <span className="pricing-eyebrow">{t.navPricing}</span>
@@ -504,7 +511,7 @@ function Pricing({ t }) {
             <div className="pricing-items">
               {tier.items.map((item, j) => <p key={j}>{item}</p>)}
             </div>
-            <a href={APP_URL} target="_blank" rel="noreferrer" className={`pricing-cta ${tier.popular ? 'pricing-cta-accent' : ''}`}>{tier.cta}</a>
+            <a href={appUrl} target="_blank" rel="noreferrer" className={`pricing-cta ${tier.popular ? 'pricing-cta-accent' : ''}`}>{tier.cta}</a>
           </div>
         ))}
       </div>
@@ -652,13 +659,14 @@ function FaqAndContact({ t }) {
 // no .dc.html, e com um CTA de fechamento de verdade ela vira peso
 // repetido em vez de ajuda.
 function CtaFinal({ t }) {
+  const appUrl = useAppUrl()
   return (
     <section className="cta-final">
       <div className="cta-final-text">
         <h2>{t.ctaFinalTitle}</h2>
         <p>{t.ctaFinalSub}</p>
       </div>
-      <a href={APP_URL} target="_blank" rel="noreferrer" className="cta-final-btn">{t.ctaFinalBtn}</a>
+      <a href={appUrl} target="_blank" rel="noreferrer" className="cta-final-btn">{t.ctaFinalBtn}</a>
     </section>
   )
 }
