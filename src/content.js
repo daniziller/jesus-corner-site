@@ -22,7 +22,7 @@ export const content = {
     // quadrado laranja mostra o número do passo, o tempo fica ao lado.
     howEyebrow: 'Como funciona',
     howTitle: 'Até quatro passos, do seu jeito',
-    howSubtitle: 'Oração, leitura, estudo e reflexão — você escolhe quais fazem parte do seu dia, em que dias e quanto tempo cada um leva. Cada passo abre o próximo sozinho, sem voltar pro menu. No grátis você lê e reflete; o plano guiado completo vem com o Premium.',
+    howSubtitle: 'Oração, leitura, estudo e reflexão — você escolhe quais fazem parte do seu dia, em que dias e quanto tempo cada um leva. Cada passo abre o próximo sozinho, sem voltar pro menu. No grátis você tem o plano de leitura, com meta e a leitura de cada dia, e a reflexão; o plano guiado completo vem com o Premium.',
     howSteps: [
       { time: '10 min', title: 'Oração', desc: 'Roteiro ACTS — Adoração, Confissão, Gratidão e Súplica — com o tempo de cada etapa. Na Súplica, seus pedidos e os do seu grupo aparecem pra você orar ali mesmo.' },
       { time: '15 min', title: 'Leitura', desc: 'O capítulo do dia, no seu ritmo — com contexto histórico, marcação de trechos e a opção de ouvir em voz alta.' },
@@ -115,7 +115,7 @@ export const content = {
     featuresTitle: 'Tudo o que você precisa pra ler a Bíblia com constância',
     featuresSubtitle: 'Sem complicação, sem culpa — só um passo de cada vez.',
     features: [
-      { title: 'Planos flexíveis', desc: 'Leve, Padrão, Intensivo ou Livre — na ordem da Bíblia, na cronológica (Premium) ou na que você escolher. Troque o ritmo quando quiser, sem perder o progresso.' },
+      { title: 'Plano de leitura com meta', desc: 'Escolha em quanto tempo quer ler a Bíblia inteira e em quais dias da semana: o app calcula a leitura de cada dia e recalcula nas pausas, como as férias. Grátis — na ordem da Bíblia, na cronológica (Premium) ou na que você escolher.' },
       { title: 'A Bíblia em áudio', desc: 'No grátis, qualquer capítulo com a voz do aparelho. No Premium, a gravação da Nova Almeida Atualizada segue de capítulo em capítulo enquanto você usa o app, com timer pra dormir — e o modo mãos-livres conduz o plano inteiro por áudio.' },
       { title: 'Pedidos de oração', desc: 'Faça seus pedidos, ore pelos do seu grupo e dos seus amigos sem sair da oração, e guarde como Deus respondeu.' },
       { title: 'Biblioteca', desc: 'Marcações, notas de versículo, anotações de pregação e reflexões num lugar só, com busca. A Bíblia é a mesma pra todo mundo; a sua Biblioteca é só sua.' },
@@ -145,6 +145,7 @@ export const content = {
         tagline: 'Pra começar hoje, sem cartão',
         items: [
           'Bíblia inteira, no seu ritmo',
+          'Plano de leitura: você escolhe o prazo e o app calcula a leitura de cada dia',
           'Ouvir o capítulo com a voz do aparelho',
           'Reflexão livre depois de cada leitura',
           'Versículo do dia e lembrete diário',
@@ -210,8 +211,8 @@ export const content = {
     // formulário sem label visível (só placeholder, com aria-label).
     faqTitle: 'Perguntas frequentes',
     faq: [
-      { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$29,90/mês ou R$299,90/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
-      { q: 'Como funciona o teste grátis?', a: 'No fim do cadastro inicial você escolhe começar 3 dias de Premium grátis. Não pede cartão: durante os 3 dias você usa tudo do Premium, o app avisa no último dia e, no quarto, volta sozinho para o grátis — nada é cobrado. Se gostar, assina dentro do app. Seu progresso e suas anotações ficam com você nos dois casos. Por enquanto, o teste vale no navegador e no Android.' },
+      { q: 'Preciso pagar pra usar?', a: 'Não. O plano grátis já dá pra ler a Bíblia inteira no seu ritmo, seguir um plano de leitura com meta (você escolhe o prazo e o app calcula a leitura de cada dia), ouvir com a voz do aparelho, escrever a reflexão depois da leitura, receber o versículo do dia e acompanhar as métricas básicas. O Premium (R$29,90/mês ou R$299,90/ano) libera o plano guiado, o modo mãos-livres, a Bíblia em áudio, a trilha, as métricas completas, as perguntas sobre o texto, os estudos por tema, a Biblioteca e a Comunidade. Sem anúncios em nenhum plano.' },
+      { q: 'Como funciona o teste grátis?', a: 'No fim do cadastro inicial você escolhe começar 3 dias de Premium grátis. Não pede cartão: durante os 3 dias você usa tudo do Premium, o app avisa no último dia e, no quarto, volta sozinho para o grátis — nada é cobrado. Se gostar, assina dentro do app. Seu plano de leitura, seu progresso e suas anotações ficam com você nos dois casos. Por enquanto, o teste vale no navegador e no Android.' },
       { q: 'Funciona sem internet?', a: 'Sim. Leitura, áudio já ouvido e notas funcionam offline; só as perguntas sobre o texto ficam indisponíveis — e o app diz isso na hora, não depois de esperar.' },
       { q: 'Qual versão da Bíblia o app usa?', a: 'NVT em português e NLT em inglês, licenciadas via API.Bible. Trocar de versão não mexe no seu progresso. Mais versões em breve.' },
       { q: 'Meus amigos veem meu progresso?', a: 'Por padrão seu perfil é privado — só nome, foto e mensagem ficam visíveis pros seus amigos. Você pode deixá-lo público a qualquer momento, pra eles verem seu progresso também. O nível da trilha é à parte e começa escondido: se você ligar, amigos e grupos veem só o nível e a parada — pontos e desafios ficam com você.' },
@@ -269,7 +270,7 @@ export const content = {
     heroImage: 'screenshot-leitura-en.png',
     howEyebrow: 'How it works',
     howTitle: 'Up to four steps, your way',
-    howSubtitle: 'Prayer, reading, study, and reflection — you choose which ones are part of your day, on which days, and how long each one takes. Each step opens the next on its own, no going back to the menu. On the free plan you read and reflect; the full guided plan comes with Premium.',
+    howSubtitle: 'Prayer, reading, study, and reflection — you choose which ones are part of your day, on which days, and how long each one takes. Each step opens the next on its own, no going back to the menu. On the free plan you get the reading plan, with a goal and the reading for each day, plus reflection; the full guided plan comes with Premium.',
     howSteps: [
       { time: '10 min', title: 'Prayer', desc: 'The ACTS routine — Adoration, Confession, Thanksgiving, and Supplication — with time for each step. In Supplication, your requests and your group\'s show up so you can pray for them right there.' },
       { time: '15 min', title: 'Reading', desc: "The day's chapter, at your pace — with historical context, passage highlighting, and the option to listen out loud." },
@@ -337,7 +338,7 @@ export const content = {
     featuresTitle: 'Everything you need to read the Bible consistently',
     featuresSubtitle: 'No complications, no guilt — just one step at a time.',
     features: [
-      { title: 'Flexible plans', desc: 'Light, Standard, Intensive, or Free — in Bible order, chronological order (Premium), or the order you choose. Switch pace anytime, without losing your progress.' },
+      { title: 'Reading plan with a goal', desc: "Choose how long you want to take to read the whole Bible and on which days of the week: the app works out each day's reading and recalculates around breaks, like vacations. Free — in Bible order, chronological order (Premium), or the order you choose." },
       { title: 'Listen out loud', desc: "Any chapter with your device's voice on the free plan. With Premium, a natural audiobook voice and hands-free mode, which guides your whole plan by audio." },
       { title: 'Prayer requests', desc: "Share your requests, pray for your group's and your friends' without leaving your prayer, and keep a record of how God answered." },
       { title: 'Library', desc: 'Highlights, verse notes, sermon notes, and reflections in one place, with search. The Bible is the same for everyone; your Library is yours alone.' },
@@ -357,6 +358,7 @@ export const content = {
         tagline: 'To start today, no card needed',
         items: [
           'The whole Bible, at your pace',
+          "Reading plan: you pick the deadline and the app works out each day's reading",
           "Listen to the chapter with your device's voice",
           'Free reflection after each reading',
           'Verse of the day and a daily reminder',
@@ -416,8 +418,8 @@ export const content = {
     installCta: "Open Jesus' Corner",
     faqTitle: 'Frequently asked questions',
     faq: [
-      { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7.99/mo or US$79.99/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
-      { q: 'How does the free trial work?', a: 'At the end of sign-up you can choose to start 3 days of Premium for free. No card needed: for 3 days you use all of Premium, the app lets you know on the last day, and on the fourth day you go back to Free on your own — nothing is charged. If you like it, subscribe inside the app. Your progress and notes stay with you either way. For now, the trial is available in the browser and on Android.' },
+      { q: 'Do I need to pay to use it?', a: 'No. The free plan already lets you read the whole Bible at your pace, follow a reading plan with a goal (you pick the deadline and the app works out the reading for each day), listen with your device voice, write a reflection after each reading, get the verse of the day, and follow your basic metrics. Premium (US$7.99/mo or US$79.99/yr) unlocks the guided plan, hands-free mode, the natural audiobook voice, the trail, full metrics, questions about the text, topical studies, the Library, and Community. No ads on any plan.' },
+      { q: 'How does the free trial work?', a: 'At the end of sign-up you can choose to start 3 days of Premium for free. No card needed: for 3 days you use all of Premium, the app lets you know on the last day, and on the fourth day you go back to Free on your own — nothing is charged. If you like it, subscribe inside the app. Your reading plan, progress and notes stay with you either way. For now, the trial is available in the browser and on Android.' },
       { q: 'Does it work without internet?', a: 'Yes. Reading, audio you have already listened to, and notes work offline; only questions about the text are unavailable — and the app tells you right away, not after you wait.' },
       { q: 'Which Bible version does the app use?', a: 'NLT in English and NVT in Portuguese, licensed through API.Bible. Switching versions never touches your progress. More versions coming soon.' },
       { q: 'Can my friends see my progress?', a: "By default your profile is private — only your name, photo, and bio stay visible to friends. You can make it public anytime, so they can see your progress too. Your trail level is separate and starts hidden: if you turn it on, friends and groups only see your level and stop — points and challenges stay with you." },
