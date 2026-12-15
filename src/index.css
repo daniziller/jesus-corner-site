@@ -751,7 +751,7 @@ button.faq-contact { background: none; border: 0; color: inherit; cursor: pointe
 /* Abertura: "Crie a sua conta" + 3 dias grátis do Premium + selos das lojas */
 .hero-start { max-width: 520px; padding-top: 22px; border-top: 1px solid var(--border); }
 .hero-start-title { margin: 0; font-family: var(--display); font-size: 29px; line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
-.hero-start-points { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0 20px; padding: 0; }
+.hero-start-points { list-style: none; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 14px 0 22px; padding: 0; }
 .hero-start-points li { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: #55534d; }
 .hero-start-points li svg { flex: 0 0 auto; width: 19px; height: 19px; padding: 3.5px; border-radius: 50%; background: rgba(240, 102, 43, .14); color: var(--orange-deep); }
 .hero-start-points li.is-strong { font-weight: 700; color: var(--ink); }
