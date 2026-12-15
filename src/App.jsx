@@ -351,15 +351,15 @@ function Hero({ h }) {
             <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
-          {/* "Crie a sua conta": os 3 dias grátis do Premium em lista e,
-              abaixo, as duas portas de entrada. A Google Play já tem o app;
+          {/* "Crie a sua conta": dois convites em lista (sem falar de
+              preço nem de teste) e, abaixo, as duas portas de entrada. A Google Play já tem o app;
               a App Store ainda está em revisão, então o selo da Apple abre
               o app pela web. Quando a Apple aprovar, vira link pra loja. */}
           <div className="hero-start reveal">
             <p className="hero-start-title">{h.hero.startLabel}</p>
             <ul className="hero-start-points">
-              {h.hero.trialPoints.map((t, i) => (
-                <li key={t} className={i === 0 ? 'is-strong' : undefined}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
+              {h.hero.startPoints.map(t => (
+                <li key={t}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
               ))}
             </ul>
             <div className="hero-stores">
