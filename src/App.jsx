@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Play, Apple } from 'lucide-react'
 import { content } from './content'
 import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
@@ -354,6 +354,19 @@ function Hero({ h }) {
           <div className="hero-buttons reveal">
             <a className="button button-dark" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><Arrow /></a>
             <a className="button button-text" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗</span></a>
+          </div>
+          {/* Lojas: a Google Play já tem o app; a App Store ainda está em
+              revisão, então o selo dela leva à lista de espera (#baixar).
+              Quando a Apple aprovar, vira link pra loja. */}
+          <div className="hero-stores reveal">
+            <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+              <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+              <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
+            </a>
+            <a className="store-badge store-badge-soon" href="#baixar">
+              <Apple size={21} aria-hidden="true" />
+              <span><small>{h.hero.appleTop}</small><strong>App Store</strong></span>
+            </a>
           </div>
         </div>
         <div className="hero-visual" role="img" aria-label={h.hero.visualLabel}>
