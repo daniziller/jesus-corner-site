@@ -351,23 +351,25 @@ function Hero({ h }) {
             <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
-          <div className="hero-buttons reveal">
-            <a className="button button-dark" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><Arrow /></a>
-            <a className="button button-text" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗</span></a>
+          {/* Abertura sem o botão do teste: "Comece a sua conta" e, abaixo,
+              as duas portas de entrada. A Google Play já tem o app; a App
+              Store ainda está em revisão, então o selo da Apple abre o app
+              pela web. Quando a Apple aprovar, vira link pra loja. */}
+          <div className="hero-start reveal">
+            <p className="hero-start-label">{h.hero.startLabel}</p>
+            <p className="hero-start-trial">{h.hero.trialLead}<strong>{h.hero.trialStrong}</strong>{h.hero.trialRest}</p>
+            <div className="hero-stores">
+              <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
+                <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
+              </a>
+              <a className="store-badge" href={appUrl} target="_blank" rel="noopener noreferrer">
+                <Apple size={21} aria-hidden="true" />
+                <span><small>{h.hero.appleTop}</small><strong>{h.hero.appleMain}</strong></span>
+              </a>
+            </div>
           </div>
-          {/* Lojas: a Google Play já tem o app; a App Store ainda está em
-              revisão, então o selo dela leva à lista de espera (#baixar).
-              Quando a Apple aprovar, vira link pra loja. */}
-          <div className="hero-stores reveal">
-            <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-              <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-              <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
-            </a>
-            <a className="store-badge store-badge-soon" href="#baixar">
-              <Apple size={21} aria-hidden="true" />
-              <span><small>{h.hero.appleTop}</small><strong>App Store</strong></span>
-            </a>
-          </div>
+          <a className="button button-text hero-discover reveal" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗</span></a>
         </div>
         <div className="hero-visual" role="img" aria-label={h.hero.visualLabel}>
           <div className="hero-aura" aria-hidden="true" />
