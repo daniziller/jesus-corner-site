@@ -1,8 +1,7 @@
-import { useState, useEffect } from 'react'
-import {
-  ArrowRight, ArrowLeft, CheckCircle2, Menu, X,
-} from 'lucide-react'
+import { useState, useEffect, useRef } from 'react'
+import { ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { content } from './content'
+import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
 import { termsContent } from './termsContent'
 import { deleteAccountContent } from './deleteAccountContent'
@@ -94,14 +93,15 @@ export default function App({ initialPath } = {}) {
   }, [lang])
 
   const t = content[lang]
+  const h = home[lang]
 
   if (isPrivacyPath || isTermsPath || isDeletePath) {
     const legalContent = isPrivacyPath ? privacyContent : isTermsPath ? termsContent : deleteAccountContent
     return (
       <div className="page">
-        <Nav lang={lang} setLang={setLang} t={t} />
+        <SiteHeader lang={lang} setLang={setLang} h={h} />
         <LegalPage lang={lang} content={legalContent} />
-        <Footer t={t} />
+        <Footer h={h} />
       </div>
     )
   }
@@ -109,35 +109,17 @@ export default function App({ initialPath } = {}) {
   if (isInstallPath) {
     return (
       <div className="page">
-        <Nav lang={lang} setLang={setLang} t={t} />
+        <SiteHeader lang={lang} setLang={setLang} h={h} />
         <InstallGuide t={t} lang={lang} />
-        <Footer t={t} />
+        <Footer h={h} />
       </div>
     )
   }
 
-  // Ordem da página: Hero → Por que o Jesus' Corner (subiu pra logo abaixo do
-  // primeiro print, pedido dela em 2026-12-09) → Como funciona → Métricas
-  // de leitura → Direto do app → Assistente de leitura → Recursos → Planos
-  // → Baixe onde quiser/Lista de espera → Perguntas+Contato → CTA final →
-  // Footer.
-  return (
-    <div className="page">
-      <Nav lang={lang} setLang={setLang} t={t} />
-      <Hero t={t} lang={lang} />
-      <Why t={t} />
-      <HowItWorks t={t} />
-      <Metrics t={t} />
-      <Showcase t={t} />
-      <ReadingAssistant t={t} />
-      <Features t={t} />
-      <Pricing t={t} />
-      <Download t={t} />
-      <FaqAndContact t={t} />
-      <CtaFinal t={t} />
-      <Footer t={t} />
-    </div>
-  )
+  // Ordem da página (layout "Um espaço para o essencial", 2026-12): abertura
+  // → proposta → rotina (quatro abas) → recursos → comunidade → planos →
+  // baixar/lista de espera → perguntas+contato → fechamento → rodapé.
+  return <HomePage lang={lang} setLang={setLang} t={t} h={h} />
 }
 
 function LegalPage({ lang, content }) {
@@ -188,343 +170,427 @@ function InstallGuide({ t, lang }) {
           </ol>
         </div>
 
-        <a href={appUrl} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg install-cta">
-          {t.installCta}
+        <a href={appUrl} target="_blank" rel="noreferrer" className="button button-dark install-cta">
+          <span>{t.installCta}</span><span className="button-icon" aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
   )
 }
 
-// Marca (README, seção "Marca") — quadrado 34px com duas "páginas" e a
-// lombada, desenhada em CSS (mesmas formas/gap do BrandMark do app; aqui
-// recriada do zero, é outro repo). size=default 34px (header); Footer usa
-// uma versão pequena na sua própria etapa.
-function BrandMark() {
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.jesuscorner.app'
+const INSTAGRAM_URL = 'https://www.instagram.com/jesuscorner.app/'
+const CONTACT_EMAIL = 'info@jesuscorner.app'
+
+// As seções entram na tela com um leve deslize (classe .reveal). Sem
+// JavaScript, ou com "reduzir movimento" ligado, tudo fica visível desde o
+// início: o CSS só esconde depois que o <body> ganha .js-ready.
+function useScrollReveal() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    document.body.classList.add('js-ready')
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target) }
+      })
+    }, { threshold: 0.07, rootMargin: '0px 0px -20px 0px' })
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
+    return () => { observer.disconnect(); document.body.classList.remove('js-ready') }
+  }, [])
+}
+
+// A página chega pré-renderizada e o React remonta tudo por cima, então a
+// rolagem nativa até a âncora (/#planos, /#contato…) às vezes se perde.
+// Refaz a rolagem depois de montar e de novo quando as fontes terminam de
+// carregar (elas mudam a altura dos títulos), a não ser que a pessoa já
+// tenha começado a rolar por conta própria.
+function useHashScroll() {
+  useEffect(() => {
+    let moved = false
+    const stop = () => { moved = true }
+    const events = ['wheel', 'touchstart', 'keydown']
+    events.forEach(ev => window.addEventListener(ev, stop, { passive: true, once: true }))
+    function go() {
+      if (moved) return
+      let id = ''
+      try { id = decodeURIComponent(window.location.hash.slice(1)) } catch { return }
+      const el = id && document.getElementById(id)
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+    const raf = requestAnimationFrame(go)
+    document.fonts?.ready.then(go)
+    return () => {
+      moved = true
+      cancelAnimationFrame(raf)
+      events.forEach(ev => window.removeEventListener(ev, stop))
+    }
+  }, [])
+}
+
+function HomePage({ lang, setLang, t, h }) {
+  useScrollReveal()
+  useHashScroll()
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <span className="brand-mark-page left" />
-      <span className="brand-mark-spine" />
-      <span className="brand-mark-page right" />
-    </span>
+    <div className="page">
+      <a className="skip-link" href="#conteudo">{h.nav.skip}</a>
+      <div className="page-grain" aria-hidden="true" />
+      <SiteHeader lang={lang} setLang={setLang} h={h} />
+      <main id="conteudo">
+        <Hero h={h} />
+        <Story h={h} />
+        <Daily h={h} />
+        <Features h={h} />
+        <Belonging h={h} />
+        <Pricing h={h} />
+        <Download t={t} h={h} />
+        <Faq t={t} h={h} />
+        <Closing h={h} />
+      </main>
+      <Footer h={h} />
+      <MobileStickyCta h={h} />
+    </div>
   )
 }
 
-function Nav({ lang, setLang, t }) {
+function Arrow() {
+  return <span className="button-icon" aria-hidden="true">↗</span>
+}
+
+// Título em duas linhas: a segunda em itálico laranja. Cada linha pode vir
+// como texto ou como lista (quando ela mesma quebra em duas).
+function TwoLine({ first, second }) {
+  const lines = Array.isArray(second) ? second : [second]
+  return (
+    <>
+      <span>{first}</span><br />
+      <em>{lines.map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</em>
+    </>
+  )
+}
+
+function SiteHeader({ lang, setLang, h }) {
   const appUrl = useAppUrl()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
-  // Fecha o menu ao trocar de idioma ou ao navegar por um link — sem isso
-  // ficaria aberto cobrindo a seção que a pessoa acabou de escolher.
-  function closeMenu() { setMenuOpen(false) }
+  useEffect(() => {
+    let scheduled = false
+    function update() { setScrolled(window.scrollY > 28); scheduled = false }
+    function onScroll() { if (!scheduled) { scheduled = true; requestAnimationFrame(update) } }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Menu do celular: trava a rolagem do fundo enquanto aberto; fecha com Esc
+  // e quando a janela volta ao tamanho de computador.
+  useEffect(() => {
+    document.body.classList.toggle('menu-open', menuOpen)
+    if (!menuOpen) return
+    function onKey(e) { if (e.key === 'Escape') setMenuOpen(false) }
+    function onResize() { if (window.innerWidth > 980) setMenuOpen(false) }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+      document.body.classList.remove('menu-open')
+    }
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
+  const links = [
+    ['/#proposta', h.nav.about],
+    ['/#rotina', h.nav.how],
+    ['/#recursos', h.nav.features],
+    ['/#planos', h.nav.pricing],
+  ]
 
   return (
-    <header className="nav">
-      <div className="nav-inner">
-        <a href="/#top" className="brand">
-          <BrandMark />
-          <span className="brand-name">Jesus' <span style={{ color: 'var(--or)' }}>Corner</span></span>
+    <header className={`site-header ${scrolled ? 'scrolled' : ''}`}>
+      <div className="nav-wrap content-width">
+        <a className="brand" href="/#inicio" aria-label={h.nav.home}>
+          <img className="brand-logo" src="/logo-claro.png" alt="Jesus' Corner" width="1175" height="260" />
         </a>
-        <nav className="nav-links">
-          <a href="/#como">{t.navHow}</a>
-          <a href="/#metricas">{t.navMetrics}</a>
-          <a href="/#recursos">{t.navFeatures}</a>
-          <a href="/#planos">{t.navPricing}</a>
-          <a href="/#perguntas">{t.navFaq}</a>
+        <nav className="desktop-nav" aria-label={h.nav.main}>
+          {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
         </nav>
         <div className="nav-actions">
-          {/* Alterna idioma — mostra as duas opções lado a lado (em vez de só
-              a atual) pra deixar claro que dá pra trocar, não é só um rótulo. */}
-          <div className="lang-toggle" role="group" aria-label="Idioma / Language">
-            <button
-              className={`lang-option ${lang === 'pt' ? 'active' : ''}`}
-              onClick={() => setLang('pt')}
-              aria-pressed={lang === 'pt'}
-            >
-              PT
-            </button>
-            <button
-              className={`lang-option ${lang === 'en' ? 'active' : ''}`}
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-            >
-              EN
-            </button>
+          <div className="language-switch" role="group" aria-label={h.nav.language}>
+            <button type="button" className={`lang-btn ${lang === 'pt' ? 'active' : ''}`} aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}>PT</button>
+            <button type="button" className={`lang-btn ${lang === 'en' ? 'active' : ''}`} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
           </div>
-          <a href={appUrl} target="_blank" rel="noreferrer" className="nav-cta">
-            {t.navCta}
+          <a className="nav-cta" href={appUrl} target="_blank" rel="noopener noreferrer">
+            <span>{h.nav.cta}</span><span className="cta-arrow" aria-hidden="true">↗</span>
           </a>
-          {/* Só aparece em telas ≤860px (ver CSS) — abaixo desse ponto
-              .nav-links vira display:none, então esse é o único jeito de
-              chegar nas seções sem rolar a página inteira. */}
           <button
-            className="nav-hamburger"
-            onClick={() => setMenuOpen(v => !v)}
-            aria-label={menuOpen ? t.navCloseMenu : t.navOpenMenu}
-            aria-expanded={menuOpen}
+            type="button" className="menu-toggle" aria-controls="mobile-menu" aria-expanded={menuOpen}
+            aria-label={menuOpen ? h.nav.closeMenu : h.nav.openMenu} onClick={() => setMenuOpen(v => !v)}
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <span /><span />
           </button>
         </div>
       </div>
-
-      {menuOpen && (
-        <nav className="nav-mobile-menu">
-          <a href="/#como" onClick={closeMenu}>{t.navHow}</a>
-          <a href="/#metricas" onClick={closeMenu}>{t.navMetrics}</a>
-          <a href="/#recursos" onClick={closeMenu}>{t.navFeatures}</a>
-          <a href="/#planos" onClick={closeMenu}>{t.navPricing}</a>
-          <a href="/#perguntas" onClick={closeMenu}>{t.navFaq}</a>
-        </nav>
-      )}
+      <nav className="mobile-menu" id="mobile-menu" aria-label={h.nav.mobile} hidden={!menuOpen}>
+        {links.map(([href, label]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+        <a href={appUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{h.nav.cta}</a>
+      </nav>
     </header>
   )
 }
 
-function Hero({ t, lang }) {
+function Hero({ h }) {
+  const appUrl = useAppUrl()
   return (
-    <section id="top" className="hero">
-      <div className="hero-text">
-        <span className="hero-eyebrow"><span className="hero-eyebrow-dot" />{t.heroBadge}</span>
-        <h1>{t.heroTitle}</h1>
-        <p className="hero-sub">{t.heroSubtitle}</p>
-        <div className="hero-ctas">
-          <a href="/#planos" className="btn btn-primary hero-btn">{t.heroCtaPrimary}</a>
-          <a href="/#como" className="btn btn-ghost hero-btn">{t.heroCtaSecondary}</a>
+    <section className="hero" id="inicio" aria-labelledby="hero-title">
+      <div className="hero-glow" aria-hidden="true" />
+      <div className="content-width hero-grid">
+        <div className="hero-copy">
+          <h1 className="hero-title reveal" id="hero-title">
+            <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
+          </h1>
+          <p className="hero-description reveal">{h.hero.desc}</p>
+          <div className="hero-buttons reveal">
+            <a className="button button-dark" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><Arrow /></a>
+            <a className="button button-text" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <p className="hero-note">{t.heroNote}</p>
-      </div>
-      <div className="hero-visual">
-        {/* Tela de Leitura, não a Home — é o que a pessoa vai de fato fazer
-            no app, em vez de uma tela de resumo. */}
-        <Phone src={t.heroImage} alt={t.mockSessionLabel} />
+        <div className="hero-visual" role="img" aria-label={h.hero.visualLabel}>
+          <div className="hero-aura" aria-hidden="true" />
+          <PhoneMock p={h.phone} tabs={h.daily.steps} />
+          <span className="mock-label">{h.hero.mockLabel}</span>
+        </div>
       </div>
     </section>
   )
 }
 
-// Moldura reta (sem inclinação 3D nem brilho ao redor — ver index.css).
-// small = tamanho do Showcase (250px); sem small = tamanho do Hero (274px).
-function Phone({ src, alt, small }) {
+// Celular desenhado em CSS (não é captura de tela): resume a tela "Hoje".
+function PhoneMock({ p, tabs }) {
   return (
-    <div className={`phone ${small ? 'phone-sm' : ''}`}>
-      <div className="phone-viewport">
-        <img src={`/${src}`} alt={alt} className="phone-screenshot" />
+    <div className="phone-phone" aria-hidden="true">
+      <div className="phone-screen">
+        <div className="phone-status"><span>9:41</span><span className="status-bars"><i /><i /><i /><i /><b /></span></div>
+        <div className="phone-greeting">
+          <div><h2>{p.hello} <span>✺</span></h2><p>{p.date}</p></div>
+          <div className="avatar"><img src="/marca-app.png" alt="" width="32" height="32" /></div>
+        </div>
+        <div className="phone-progress">
+          <div className="phone-ring"><div className="phone-ring-inner"><strong>{p.percent}</strong><small>{p.bible}</small></div></div>
+          <div className="phone-progress-desc"><span>{p.yourBible}</span><strong>{p.chapters}</strong><small>{p.progress}</small></div>
+        </div>
+        <div className="phone-mini-stats">
+          <div><small>{p.weeks}</small><strong>18</strong><small>{p.target}</small></div>
+          <div><small>{p.days}</small><strong>1 <span>{p.of}</span> 4</strong><small>{p.atPace}</small></div>
+          <div><small>{p.books}</small><strong>1</strong><small>{p.complete}</small></div>
+        </div>
+        <div className="phone-plan">
+          <div className="phone-plan-head"><div><small>{p.today}</small><h3>{p.chapter}</h3></div><span>•••</span></div>
+          <div className="phone-task done"><i>✓</i><span>{tabs[0].tab}</span><small>10 min</small></div>
+          <div className="phone-task"><i /><span>{tabs[1].tab}</span><small>15 min</small></div>
+          <div className="phone-task"><i /><span>{tabs[3].tab}</span><small>5 min</small></div>
+          <div className="phone-start">{p.continue} <span>→</span></div>
+        </div>
+        <div className="phone-below"><span>✧</span><div><small>{p.trail}</small><strong>{p.journey}</strong></div><span>→</span></div>
       </div>
     </div>
   )
 }
 
-// Seção "Como funciona" (nova, redesign 1h) — os até quatro passos do dia (Oração
-// → Leitura → Estudo → Reflexão) são a ideia central do app e não apareciam em
-// lugar nenhum do site.
-function HowItWorks({ t }) {
+function Story({ h }) {
   return (
-    <section id="como" className="how-it-works">
-      <span className="how-eyebrow">{t.howEyebrow}</span>
-      <h2>{t.howTitle}</h2>
-      <p className="how-subtitle">{t.howSubtitle}</p>
-      <div className="how-steps">
-        {t.howSteps.map((step, i) => (
-          <div className="how-step" key={i}>
-            <div className="how-step-head">
-              <span className="how-step-number">{i + 1}</span>
-              <span className="how-step-time">{step.time}</span>
-            </div>
-            <h3>{step.title}</h3>
-            <p>{step.desc}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-// Propósito + origem do nome, fundidos num parágrafo só em primeira pessoa
-// (redesign 1h) — antes eram duas seções separadas (Purpose/AboutName),
-// cada uma com seu próprio botão laranja repetido.
-function Why({ t }) {
-  return (
-    <section className="why">
-      <div className="why-text">
-        <span className="why-eyebrow">{t.whyEyebrow}</span>
-        <h2>{t.whyTitle}</h2>
-        <p className="why-body">{t.whyBody}</p>
-      </div>
-      <div className="why-verse">
-        <blockquote>"{t.whyVerseText}"</blockquote>
-        <span className="why-verse-ref">{t.whyVerseRef}</span>
-      </div>
-    </section>
-  )
-}
-
-function Showcase({ t }) {
-  return (
-    <section className="showcase">
-      <span className="showcase-eyebrow">{t.showcaseEyebrow}</span>
-      {t.showcase.map((item, i) => {
-        // Pares ímpares invertem — imagem à esquerda no desktop, via
-        // `order` (ver index.css). No mobile (grid em 1 coluna) resetam pra
-        // ordem normal do DOM: texto sempre primeiro (README, "Interações e
-        // comportamento").
-        const reversed = i % 2 === 1
-        const hasTrailing = Boolean(item.bullets || item.link)
-        return (
-          <div key={i} className="showcase-row">
-            <div className={`showcase-text ${reversed ? 'showcase-text-last' : ''}`}>
-              <h3>{item.title}</h3>
-              {item.body.map((p, j) => {
-                const isLast = j === item.body.length - 1
-                return <p key={j} style={{ marginBottom: isLast ? (hasTrailing ? 20 : 0) : 14 }}>{p}</p>
-              })}
-              {item.bullets && (
-                <div className="showcase-bullets">
-                  {item.bullets.map((b, j) => (
-                    <div key={j} className="showcase-bullet"><span className="showcase-bullet-dot" />{b}</div>
-                  ))}
-                </div>
-              )}
-              {item.link && (
-                <a href={`/#${item.link}`} className="showcase-link">{t.showcaseLinkText} <ArrowRight size={15} /></a>
-              )}
-            </div>
-            <div className={`showcase-visual ${reversed ? 'showcase-visual-first' : ''}`}>
-              <Phone src={item.image} alt={item.alt} small />
-            </div>
-          </div>
-        )
-      })}
-    </section>
-  )
-}
-
-// Métricas de leitura (dezembro de 2026) — a seção de mais peso depois
-// de "Como funciona": blocos brancos com os números escritos do jeito do
-// Manual de Branding (só a barra de capítulos leva laranja), o print da
-// tela Minhas métricas ao lado e as regras que fazem o número só subir.
-// Sem bloco escuro aqui — o único da página continua sendo o Assistente.
-function Metrics({ t }) {
-  return (
-    <section id="metricas" className="metrics">
-      <span className="metrics-eyebrow">{t.metricsEyebrow}</span>
-      <h2>{t.metricsTitle}</h2>
-      <p className="metrics-sub">{t.metricsSubtitle}</p>
-      <div className="metrics-layout">
-        <div className="metrics-tiles">
-          {t.metricsTiles.map((tile, i) => (
-            <div key={i} className={`metrics-tile ${tile.wide ? 'metrics-tile-wide' : ''} ${tile.premium ? 'metrics-tile-premium' : ''}`}>
-              {tile.premium && <span className="metrics-tile-tag">{t.metricsPremiumTag}</span>}
-              <p className="metrics-tile-value">
-                {tile.value} <span className="metrics-tile-unit">{tile.unit}</span>
-              </p>
-              {tile.progress != null && (
-                <div className="metrics-bar" aria-hidden="true">
-                  <span style={{ width: `${Math.max(tile.progress, 2)}%` }} />
-                </div>
-              )}
-              <p className="metrics-tile-detail">{tile.detail}</p>
-            </div>
-          ))}
-        </div>
-        <div className="metrics-visual">
-          <Phone src={t.metricsImage} alt={t.metricsImageAlt} small />
-        </div>
-      </div>
-      <div className="metrics-rules">
-        {t.metricsRules.map((r, i) => (
-          <div key={i} className="metrics-rule">
-            <h3>{r.title}</h3>
-            <p>{r.desc}</p>
-          </div>
-        ))}
-      </div>
-      <p className="metrics-note">{t.metricsNote}</p>
-    </section>
-  )
-}
-
-// Etapa 5 (Bento) — "Assistente de leitura", seção nova: único bloco
-// escuro full-width da página inteira (fora do header/footer).
-function ReadingAssistant({ t }) {
-  return (
-    <section className="assistant">
-      <div className="assistant-block">
-        <div className="assistant-head">
-          <span className="assistant-mark" aria-hidden="true" />
-          <span className="assistant-eyebrow">{t.assistantEyebrow}</span>
-        </div>
-        <h3>{t.assistantTitle}</h3>
-        <p>{t.assistantBody}</p>
-        <div className="assistant-chips">
-          {t.assistantChips.map((chip, i) => (
-            <span key={i} className={`assistant-chip ${i === 0 ? 'assistant-chip-accent' : ''}`}>{chip}</span>
-          ))}
+    <section className="story" id="proposta" aria-labelledby="story-title">
+      <div className="story-inner content-width">
+        <h2 className="story-heading reveal" id="story-title">
+          <span>{h.story.line1}</span><br /><em>{h.story.line2}</em>
+        </h2>
+        <div className="story-bottom reveal">
+          <div className="story-passage"><span>{h.story.quote}</span><span>{h.story.ref}</span></div>
+          <p>{h.story.desc}</p>
         </div>
       </div>
     </section>
   )
 }
 
-function Features({ t }) {
-  return (
-    <section id="recursos" className="features">
-      <span className="features-eyebrow">{t.navFeatures}</span>
-      <h2>{t.featuresTitle}</h2>
-      <p className="features-sub">{t.featuresSubtitle}</p>
-      <div className="features-grid">
-        {t.features.map((f, i) => (
-          <div key={i} className="feature-item">
-            <h3>{f.title}</h3>
-            <p>{f.desc}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
+// As quatro etapas do dia em abas: clicar (ou usar as setas do teclado)
+// troca o painel ao lado.
+function Daily({ h }) {
+  const [step, setStep] = useState(0)
+  const tabRefs = useRef([])
+  const panelRef = useRef(null)
+  const steps = h.daily.steps
+  const ids = ['tab-prayer', 'tab-reading', 'tab-study', 'tab-reflection']
 
-function Pricing({ t }) {
-  const appUrl = useAppUrl()
+  function select(index, focus) {
+    setStep(index)
+    if (focus) tabRefs.current[index]?.focus()
+    const panel = panelRef.current
+    if (panel?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.animate([{ opacity: 0.65, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 440, easing: 'cubic-bezier(.22,1,.36,1)' })
+    }
+  }
+
+  function onKeyDown(event, i) {
+    const last = steps.length - 1
+    let next = null
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = i === last ? 0 : i + 1
+    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = i === 0 ? last : i - 1
+    if (event.key === 'Home') next = 0
+    if (event.key === 'End') next = last
+    if (next === null) return
+    event.preventDefault()
+    select(next, true)
+  }
+
+  const current = steps[step]
   return (
-    <section id="planos" className="pricing">
-      <span className="pricing-eyebrow">{t.navPricing}</span>
-      <h2>{t.pricingTitle}</h2>
-      <p className="pricing-sub">{t.pricingSubtitle}</p>
-      <div className="pricing-grid">
-        {t.pricingTiers.map((tier, i) => (
-          <div key={i} className={`pricing-card ${tier.popular ? 'pricing-card-dark' : ''}`}>
-            {tier.popular ? (
-              <div className="pricing-card-head">
-                <span className="pricing-mark" aria-hidden="true" />
-                <span className="pricing-name">{tier.name} · {t.pricingPopularTag}</span>
+    <section className="daily section-pad" id="rotina" aria-labelledby="daily-title">
+      <div className="content-width">
+        <div className="section-title-row reveal">
+          <h2 className="display-title" id="daily-title"><TwoLine first={h.daily.title1} second={h.daily.title2} /></h2>
+          <p>{h.daily.intro}</p>
+        </div>
+        <div className="steps-stage reveal">
+          <div className="steps-nav" role="tablist" aria-label={h.daily.tablist}>
+            {steps.map((s, i) => (
+              <button
+                key={ids[i]} id={ids[i]} type="button" role="tab" ref={el => { tabRefs.current[i] = el }}
+                className={`step-tab ${i === step ? 'is-active' : ''}`} aria-controls="step-panel"
+                aria-selected={i === step} tabIndex={i === step ? 0 : -1}
+                onClick={() => select(i)} onKeyDown={e => onKeyDown(e, i)}
+              >
+                <span className="step-label">{s.tab}</span>
+                <span className="step-chevron" aria-hidden="true">↗</span>
+              </button>
+            ))}
+          </div>
+          <div className="step-panel" id="step-panel" role="tabpanel" tabIndex={0} aria-labelledby={ids[step]} data-step={step} ref={panelRef}>
+            <div className="step-panel-content">
+              <h3>{current.title}<br /><em>{current.em}</em></h3>
+              <p>{current.description}</p>
+              <div className="step-panel-bottom">
+                <div className="panel-dots" aria-hidden="true">{steps.map((_, i) => <i key={i} className={i === step ? 'active' : ''} />)}</div>
               </div>
-            ) : (
-              <span className="pricing-name">{tier.name}</span>
-            )}
-            {tier.trial && <span className="pricing-trial">{tier.trial}</span>}
-            <p className="pricing-price">
-              {tier.price}
-              {tier.per && <span className="pricing-price-unit">{tier.per}</span>}
-            </p>
-            <p className="pricing-tagline">{tier.tagline}</p>
-            <div className="pricing-items">
-              {tier.items.map((item, j) => <p key={j}>{item}</p>)}
             </div>
-            <a href={appUrl} target="_blank" rel="noreferrer" className={`pricing-cta ${tier.popular ? 'pricing-cta-accent' : ''}`}>{tier.cta}</a>
+            <div className="step-visual-art" aria-hidden="true"><div className="step-sun"><span className="step-sun-center">✳</span></div></div>
           </div>
-        ))}
+        </div>
       </div>
-      <p className="pricing-note">{t.pricingNote}</p>
     </section>
   )
 }
 
-// Web e Google Play na coluna da esquerda (já disponíveis); a lista de
-// espera da direita fica só para o iPhone, até a App Store aprovar.
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.jesuscorner.app'
+function CardTitle({ lines }) {
+  return <h3>{lines.map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</h3>
+}
 
-function Download({ t }) {
+function Features({ h }) {
+  const f = h.features
+  return (
+    <section className="features section-pad" id="recursos" aria-labelledby="features-title">
+      <div className="content-width">
+        <div className="features-heading reveal">
+          <h2 className="display-title" id="features-title"><TwoLine first={f.title1} second={f.title2} /></h2>
+          <p>{f.intro}</p>
+        </div>
+        <div className="feature-grid">
+          <article className="feature-card feature-card-large reveal">
+            <div className="reading-illustration" aria-hidden="true">
+              <div className="reading-top"><span>‹</span><span>{f.reading.book}</span><span>•••</span></div>
+              <div className="reading-paper">
+                <span className="reading-tag">{f.reading.tag}</span>
+                <p>{f.reading.verse}</p>
+                <div className="reading-lines"><i /><i /><i /><i /></div>
+                <span className="reading-orange-line" />
+              </div>
+            </div>
+            <div className="feature-card-copy"><CardTitle lines={f.reading.lines} /><p>{f.reading.desc}</p></div>
+          </article>
+          <article className="feature-card feature-card-sage reveal">
+            <div className="audio-illustration" aria-hidden="true">
+              <div className="audio-disc"><span>✳</span></div>
+              <div className="audio-control"><span>◂◂</span><span className="audio-play">▶</span><span>▸▸</span></div>
+              <div className="audio-wave">{Array.from({ length: 15 }, (_, i) => <i key={i} />)}</div>
+            </div>
+            <div className="feature-card-copy"><CardTitle lines={f.audio.lines} /><p>{f.audio.desc}</p></div>
+          </article>
+          <article className="feature-card feature-card-peach reveal">
+            <div className="growth-illustration" aria-hidden="true">
+              <div className="growth-orbit three" />
+              <span className="growth-center">12</span>
+              <span className="growth-float growth-float-1">✦</span>
+              <span className="growth-float growth-float-2">✦</span>
+            </div>
+            <div className="feature-card-copy"><CardTitle lines={f.growth.lines} /><p>{f.growth.desc}</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Belonging({ h }) {
+  const appUrl = useAppUrl()
+  const b = h.belonging
+  const symbols = ['✦', '◉', '✧']
+  return (
+    <section className="belonging section-pad" id="comunidade" aria-labelledby="belonging-title">
+      <div className="content-width belonging-grid">
+        <div className="belonging-left reveal">
+          <h2 className="display-title" id="belonging-title"><TwoLine first={b.title1} second={b.title2} /></h2>
+          <p>{b.desc}</p>
+          <a className="button button-light" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{b.cta}</span><Arrow /></a>
+        </div>
+        <div className="community-art reveal" aria-hidden="true">
+          <div className="community-ellipse c-e3" />
+          <div className="community-core"><img src="/marca-branca.png" alt="" width="120" height="100" /></div>
+          {b.pills.map((pill, i) => (
+            <div key={i} className={`community-pill cp-${i + 1}`}><span>{symbols[i]}</span><span>{pill}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Pricing({ h }) {
+  const appUrl = useAppUrl()
+  const p = h.pricing
+  return (
+    <section className="pricing section-pad" id="planos" aria-labelledby="pricing-title">
+      <div className="content-width">
+        <div className="pricing-heading reveal">
+          <h2 className="display-title" id="pricing-title"><TwoLine first={p.title1} second={p.title2} /></h2>
+          <p>{p.intro}</p>
+        </div>
+        <div className="pricing-grid">
+          <article className="price-card price-free reveal">
+            <div className="price-main"><h3>{p.free.name}</h3><p><strong>{p.free.price}</strong><span>{p.free.term}</span></p></div>
+            <ul className="price-list">{p.free.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
+            <a className="price-button price-button-free" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{p.free.cta}</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article className="price-card price-premium reveal">
+            <div className="price-card-top"><span className="premium-badge">{p.premium.badge}</span></div>
+            <div className="price-main">
+              <h3>{p.premium.name}<span className="price-name-symbol" aria-hidden="true">✦</span></h3>
+              <p><strong>{p.premium.price}</strong><span>{p.premium.term}</span></p>
+              <span className="yearly">{p.premium.yearly}</span>
+            </div>
+            <ul className="price-list">{p.premium.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
+            <a className="price-button price-button-premium" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p className="pricing-disclaimer reveal">{p.note}</p>
+      </div>
+    </section>
+  )
+}
+
+// Web e Google Play no cartão da esquerda (já disponíveis); o da direita é a
+// lista de espera do iPhone, até a App Store aprovar.
+function Download({ t, h }) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
@@ -540,50 +606,68 @@ function Download({ t }) {
     }
   }
 
+  const d = h.download
   return (
-    <section className="download">
-      <div className="download-col">
-        <span className="download-eyebrow">{t.downloadEyebrow}</span>
-        <h2>{t.downloadHeading}</h2>
-        <p>{t.downloadBody}</p>
-        <div className="download-ctas">
-          <a href={PLAY_URL} target="_blank" rel="noreferrer" className="download-cta">{t.downloadPlayCta}</a>
-          <a href="/instalar" className="download-cta download-cta-secondary">{t.downloadCta}</a>
+    <section className="download section-pad" id="baixar" aria-labelledby="download-title">
+      <div className="content-width">
+        <div className="section-title-row reveal">
+          <h2 className="display-title" id="download-title"><TwoLine first={d.title1} second={d.title2} /></h2>
+          <p>{d.intro}</p>
         </div>
-      </div>
-      <div className="download-col">
-        <span className="download-eyebrow">{t.waitlistEyebrow}</span>
-        <p>{t.waitlistText}</p>
-        {status === 'sent' ? (
-          <p className="waitlist-success">{t.waitlistSuccess}</p>
-        ) : (
-          <form onSubmit={handleWaitlist}>
-            <div className="waitlist-field">
-              <input
-                type="email" required value={email} onChange={e => setEmail(e.target.value)}
-                placeholder={t.waitlistPlaceholder} aria-label={t.waitlistPlaceholder}
-              />
-              <button type="submit" disabled={status === 'sending'}>
-                {status === 'sending' ? t.waitlistSending : t.waitlistBtn}
-              </button>
+        <div className="download-grid">
+          <article className="download-card download-now reveal">
+            <h3>{d.nowTitle}</h3>
+            <p>{t.downloadBody}</p>
+            <div className="download-actions">
+              <a className="price-button price-button-premium" href={PLAY_URL} target="_blank" rel="noopener noreferrer"><span>{t.downloadPlayCta}</span><span aria-hidden="true">↗</span></a>
+              <a className="price-button" href="/instalar"><span>{t.downloadCta}</span><span aria-hidden="true">↗</span></a>
             </div>
-            {status === 'error' && <p className="contact-error">{t.waitlistError}</p>}
-          </form>
-        )}
+          </article>
+          <article className="download-card download-soon reveal">
+            <h3>{d.soonTitle}</h3>
+            <p>{t.waitlistText}</p>
+            {status === 'sent' ? (
+              <p className="form-success" role="status">{t.waitlistSuccess}</p>
+            ) : (
+              <form className="waitlist-form" onSubmit={handleWaitlist}>
+                <input
+                  type="email" required value={email} onChange={e => setEmail(e.target.value)}
+                  placeholder={t.waitlistPlaceholder} aria-label={t.waitlistPlaceholder}
+                />
+                <button type="submit" disabled={status === 'sending'}>
+                  {status === 'sending' ? t.waitlistSending : t.waitlistBtn}
+                </button>
+                {status === 'error' && <p className="form-error" role="alert">{t.waitlistError}</p>}
+              </form>
+            )}
+          </article>
+        </div>
       </div>
     </section>
   )
 }
 
-// Fundidos (redesign 1h) — perguntas frequentes e o formulário de contato
-// eram duas seções separadas, cada uma com seu próprio título grande.
-function FaqAndContact({ t }) {
+// Perguntas à direita; à esquerda, "Falar com a equipe" abre o formulário de
+// contato. O endereço /#contato (usado como link de suporte nas lojas) já
+// chega com o formulário aberto.
+function Faq({ t, h }) {
+  const [openIndex, setOpenIndex] = useState(null)
+  const [contactOpen, setContactOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
+
+  useEffect(() => {
+    // O link de suporte das lojas aponta pra /#contato: já abre o formulário
+    // (a rolagem até a âncora fica com o useHashScroll).
+    function sync() { if (window.location.hash === '#contato') setContactOpen(true) }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -598,13 +682,7 @@ function FaqAndContact({ t }) {
       setSent(true)
       setMessage('')
     } catch (err) {
-      // Bug real (varredura geral, 2026-09-19): mostrava err.message cru —
-      // se as variáveis do Supabase não estivessem configuradas, era
-      // literalmente a string em inglês "Supabase not configured" mesmo
-      // pra quem estava em português; numa violação de RLS ou falha de
-      // rede, um erro técnico do Postgrest/JS, nunca localizado. O
-      // formulário de lista de espera ao lado (handleWaitlist) já seguia
-      // o padrão certo — mensagem amigável fixa, sem vazar o erro cru.
+      // Mensagem fixa e no idioma da pessoa; o erro técnico fica só no console.
       console.error('Failed to submit contact message', err)
       setError(t.contactError)
     } finally {
@@ -612,85 +690,139 @@ function FaqAndContact({ t }) {
     }
   }
 
+  const f = h.faq
   return (
-    <section id="perguntas" className="faq-contact">
-      <div className="faq-col">
-        <span className="faq-eyebrow">{t.faqTitle}</span>
-        <div className="faq-list">
-          {t.faq.map((item, i) => (
-            <details key={i} className="faq-item">
-              <summary>{item.q}</summary>
+    <section className="faq-section section-pad" id="faq" aria-labelledby="faq-title">
+      <span id="perguntas" aria-hidden="true" />
+      <div className="content-width faq-layout">
+        <div className="faq-aside reveal">
+          <h2 className="display-title" id="faq-title"><TwoLine first={f.title1} second={f.title2} /></h2>
+          <p>{f.intro}</p>
+          <div id="contato" className="faq-contact-anchor">
+            <button type="button" className="faq-contact" aria-expanded={contactOpen} aria-controls="contact-form" onClick={() => setContactOpen(v => !v)}>
+              <span>{f.contact}</span><span aria-hidden="true">{contactOpen ? '×' : '↗'}</span>
+            </button>
+          </div>
+          {contactOpen && (
+            <div className="contact-card" id="contact-form">
+              {sent ? (
+                <div className="contact-success" role="status">
+                  <CheckCircle2 size={30} aria-hidden="true" />
+                  <h3>{t.contactSuccessTitle}</h3>
+                  <p>{t.contactSuccessSub}</p>
+                  <button type="button" className="price-button" onClick={() => setSent(false)}><span>{t.contactSendAnother}</span><span aria-hidden="true">↗</span></button>
+                </div>
+              ) : (
+                <form className="contact-form" onSubmit={handleSubmit}>
+                  <p className="contact-lead">{t.contactSubtitle}</p>
+                  <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={t.contactNamePlaceholder} aria-label={t.contactNameLabel} />
+                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={t.contactEmailPlaceholder} aria-label={t.contactEmailLabel} />
+                  <textarea rows={4} value={message} onChange={e => setMessage(e.target.value)} placeholder={t.contactMessagePlaceholder} aria-label={t.contactMessageLabel} />
+                  {error && <p className="form-error" role="alert">{error}</p>}
+                  <button type="submit" className="price-button price-button-premium" disabled={sending}>
+                    <span>{sending ? t.contactSending : t.contactSubmitBtn}</span><span aria-hidden="true">↗</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="faq-list reveal">
+          {f.items.map((item, i) => (
+            <details key={i} className="faq-item" open={openIndex === i}>
+              {/* Uma aberta por vez: o clique é tratado aqui em vez de deixar
+                  o <details> abrir sozinho. */}
+              <summary onClick={e => { e.preventDefault(); setOpenIndex(openIndex === i ? null : i) }}>
+                <span>{item.q}</span><span className="faq-plus" aria-hidden="true" />
+              </summary>
               <p>{item.a}</p>
             </details>
           ))}
         </div>
       </div>
-
-      <div id="contato" className="contact-card">
-        <span className="contact-eyebrow">{t.navContact}</span>
-        <h2>{t.contactTitle}</h2>
-        <p>{t.contactSubtitle}</p>
-        {sent ? (
-          <div className="contact-success">
-            <CheckCircle2 size={38} color="var(--gr)" />
-            <h3>{t.contactSuccessTitle}</h3>
-            <p>{t.contactSuccessSub}</p>
-            <button className="btn btn-ghost btn-sm" onClick={() => setSent(false)}>{t.contactSendAnother}</button>
-          </div>
-        ) : (
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder={t.contactNamePlaceholder} aria-label={t.contactNameLabel} />
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={t.contactEmailPlaceholder} aria-label={t.contactEmailLabel} />
-            <textarea rows={4} value={message} onChange={e => setMessage(e.target.value)} placeholder={t.contactMessagePlaceholder} aria-label={t.contactMessageLabel} />
-            {error && <p className="contact-error">{error}</p>}
-            <button type="submit" className="contact-submit" disabled={sending}>
-              {sending ? t.contactSending : t.contactSubmitBtn}
-            </button>
-          </form>
-        )}
-      </div>
     </section>
   )
 }
 
-// CTA final (Etapa 11, Bento) — título + nota em linha com o botão, sem
-// bloco. Fecha a página antes do rodapé; substitui a barra fixa
-// (StickyCtaBar) que existia antes — não está na estrutura do README nem
-// no .dc.html, e com um CTA de fechamento de verdade ela vira peso
-// repetido em vez de ajuda.
-function CtaFinal({ t }) {
+function Closing({ h }) {
   const appUrl = useAppUrl()
+  const c = h.closing
   return (
-    <section className="cta-final">
-      <div className="cta-final-text">
-        <h2>{t.ctaFinalTitle}</h2>
-        <p>{t.ctaFinalSub}</p>
+    <section className="closing" aria-labelledby="closing-title">
+      <div className="closing-content content-width reveal">
+        <h2 id="closing-title"><span>{c.title1}</span><br /><em>{c.title2}</em></h2>
+        <p>{c.desc}</p>
+        <a className="button button-cream" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{c.cta}</span><Arrow /></a>
+        <div className="closing-availability"><span className="availability-dot" aria-hidden="true" /><span>{c.available}</span></div>
       </div>
-      <a href={appUrl} target="_blank" rel="noreferrer" className="cta-final-btn">{t.ctaFinalBtn}</a>
     </section>
   )
 }
 
-function Footer({ t }) {
+function Footer({ h }) {
+  const appUrl = useAppUrl()
+  const f = h.footer
   return (
-    <footer className="footer">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <span className="footer-mark" aria-hidden="true">
-            <span className="footer-mark-page left" />
-            <span className="footer-mark-spine" />
-            <span className="footer-mark-page right" />
-          </span>
-          {/* Ano sempre calculado na hora — o .dc.html mostra "2026" porque
-              é uma captura estática, não um valor fixo pra copiar. */}
-          <p className="footer-rights">Jesus' Corner © {new Date().getFullYear()} · {t.footerRights}</p>
+    <footer className="site-footer">
+      <div className="content-width">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a className="brand brand-footer" href="/#inicio" aria-label={h.nav.home}>
+              <img className="brand-logo" src="/logo-escuro.png" alt="Jesus' Corner" width="1175" height="260" />
+            </a>
+          </div>
+          <div className="footer-links">
+            <div>
+              <span>{f.explore}</span>
+              <a href="/#rotina">{h.nav.how}</a>
+              <a href="/#recursos">{h.nav.features}</a>
+              <a href="/#planos">{h.nav.pricing}</a>
+              <a href="/#faq">{f.faq}</a>
+            </div>
+            <div>
+              <span>{f.find}</span>
+              <a href={PLAY_URL} target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{f.email} ↗</a>
+              <a href={appUrl} target="_blank" rel="noopener noreferrer">{f.web} ↗</a>
+            </div>
+          </div>
         </div>
-        <div className="footer-links">
-          <a href="/privacidade">{t.footerPrivacyLink}</a>
-          <a href="/termos">{t.footerTermsLink}</a>
-          <a href="https://www.instagram.com/jesuscorner.app/" target="_blank" rel="noreferrer">{t.footerInstagramText}</a>
+        <div className="footer-bottom">
+          {/* Ano sempre calculado na hora. */}
+          <span>© {new Date().getFullYear()} Jesus' Corner. {f.rights}</span>
+          <div>
+            <a href="/privacidade">{f.privacy}</a>
+            <a href="/termos">{f.terms}</a>
+          </div>
         </div>
       </div>
     </footer>
+  )
+}
+
+// Só no celular: botão fixo no rodapé da tela, que aparece depois da
+// abertura e some perto do fim (onde já existe o botão do fechamento).
+function MobileStickyCta({ h }) {
+  const appUrl = useAppUrl()
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    let scheduled = false
+    function update() {
+      const y = window.scrollY
+      setVisible(y > 590 && y < document.documentElement.scrollHeight - window.innerHeight - 650)
+      scheduled = false
+    }
+    function onScroll() { if (!scheduled) { scheduled = true; requestAnimationFrame(update) } }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <a className={`mobile-sticky-cta ${visible ? 'visible' : ''}`} href={appUrl} target="_blank" rel="noopener noreferrer" tabIndex={visible ? 0 : -1}>
+      <span>{h.cta.trial}</span><span aria-hidden="true">↗</span>
+    </a>
   )
 }
