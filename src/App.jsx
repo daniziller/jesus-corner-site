@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Check, CheckCircle2, Play, Apple } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Play, Apple, Globe } from 'lucide-react'
 import { content } from './content'
 import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
@@ -351,15 +351,15 @@ function Hero({ h }) {
             <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
-          {/* "Crie a sua conta": os 3 dias grátis do Premium em lista e,
-              abaixo, as duas portas de entrada. A Google Play já tem o app;
+          {/* "Crie a sua conta": dois convites em lista (sem falar de
+              preço nem de teste) e, abaixo, as duas portas de entrada. A Google Play já tem o app;
               a App Store ainda está em revisão, então o selo da Apple abre
               o app pela web. Quando a Apple aprovar, vira link pra loja. */}
           <div className="hero-start reveal">
             <p className="hero-start-title">{h.hero.startLabel}</p>
             <ul className="hero-start-points">
-              {h.hero.trialPoints.map((t, i) => (
-                <li key={t} className={i === 0 ? 'is-strong' : undefined}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
+              {h.hero.startPoints.map(t => (
+                <li key={t}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
               ))}
             </ul>
             <div className="hero-stores">
@@ -367,9 +367,20 @@ function Hero({ h }) {
                 <Play size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
               </a>
-              <a className="store-badge store-badge-light" href={appUrl} target="_blank" rel="noopener noreferrer">
+              {/* Celular: só dois selos; o da Apple abre o app pela web. */}
+              <a className="store-badge store-badge-light is-mobile" href={appUrl} target="_blank" rel="noopener noreferrer">
                 <Apple size={20} aria-hidden="true" />
                 <span><small>{h.hero.appleTop}</small><strong>{h.hero.appleMain}</strong></span>
+              </a>
+              {/* Computador: App Store "em breve" (leva à lista de espera)
+                  e um selo próprio pra usar pela web. */}
+              <a className="store-badge store-badge-soon is-desktop" href="#baixar">
+                <Apple size={20} aria-hidden="true" />
+                <span><small>{h.hero.appleSoonTop}</small><strong>App Store</strong></span>
+              </a>
+              <a className="store-badge store-badge-light is-desktop" href={appUrl} target="_blank" rel="noopener noreferrer">
+                <Globe size={20} aria-hidden="true" />
+                <span><small>{h.hero.webTop}</small><strong>{h.hero.webMain}</strong></span>
               </a>
             </div>
           </div>
