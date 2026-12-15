@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, CheckCircle2, Play, Apple } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Play, Apple } from 'lucide-react'
 import { content } from './content'
 import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
@@ -351,20 +351,24 @@ function Hero({ h }) {
             <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
-          {/* Abertura sem o botão do teste: "Comece a sua conta" e, abaixo,
-              as duas portas de entrada. A Google Play já tem o app; a App
-              Store ainda está em revisão, então o selo da Apple abre o app
-              pela web. Quando a Apple aprovar, vira link pra loja. */}
+          {/* "Crie a sua conta": os 3 dias grátis do Premium em lista e,
+              abaixo, as duas portas de entrada. A Google Play já tem o app;
+              a App Store ainda está em revisão, então o selo da Apple abre
+              o app pela web. Quando a Apple aprovar, vira link pra loja. */}
           <div className="hero-start reveal">
-            <p className="hero-start-label">{h.hero.startLabel}</p>
-            <p className="hero-start-trial">{h.hero.trialLead}<strong>{h.hero.trialStrong}</strong>{h.hero.trialRest}</p>
+            <p className="hero-start-title">{h.hero.startLabel}</p>
+            <ul className="hero-start-points">
+              {h.hero.trialPoints.map((t, i) => (
+                <li key={t} className={i === 0 ? 'is-strong' : undefined}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
+              ))}
+            </ul>
             <div className="hero-stores">
               <a className="store-badge" href={PLAY_URL} target="_blank" rel="noopener noreferrer">
-                <Play size={20} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+                <Play size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
               </a>
-              <a className="store-badge" href={appUrl} target="_blank" rel="noopener noreferrer">
-                <Apple size={21} aria-hidden="true" />
+              <a className="store-badge store-badge-light" href={appUrl} target="_blank" rel="noopener noreferrer">
+                <Apple size={20} aria-hidden="true" />
                 <span><small>{h.hero.appleTop}</small><strong>{h.hero.appleMain}</strong></span>
               </a>
             </div>
