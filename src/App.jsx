@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Check, CheckCircle2, Play, Apple, Globe } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Play, Apple, Globe, HandHeart, BookOpen, GraduationCap, PenLine, Headphones } from 'lucide-react'
 import { content } from './content'
 import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
@@ -171,7 +171,7 @@ function InstallGuide({ t, lang }) {
         </div>
 
         <a href={appUrl} target="_blank" rel="noreferrer" className="button button-dark install-cta">
-          <span>{t.installCta}</span><span className="button-icon" aria-hidden="true">↗</span>
+          <span>{t.installCta}</span><span className="button-icon" aria-hidden="true">↗︎</span>
         </a>
       </div>
     </section>
@@ -253,7 +253,7 @@ function HomePage({ lang, setLang, t, h }) {
 }
 
 function Arrow() {
-  return <span className="button-icon" aria-hidden="true">↗</span>
+  return <span className="button-icon" aria-hidden="true">↗︎</span>
 }
 
 // Título em duas linhas: a segunda em itálico laranja. Cada linha pode vir
@@ -321,7 +321,7 @@ function SiteHeader({ lang, setLang, h }) {
             <button type="button" className={`lang-btn ${lang === 'en' ? 'active' : ''}`} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
           </div>
           <a className="nav-cta" href={appUrl} target="_blank" rel="noopener noreferrer">
-            <span>{h.nav.cta}</span><span className="cta-arrow" aria-hidden="true">↗</span>
+            <span>{h.nav.cta}</span><span className="cta-arrow" aria-hidden="true">↗︎</span>
           </a>
           <button
             type="button" className="menu-toggle" aria-controls="mobile-menu" aria-expanded={menuOpen}
@@ -384,7 +384,7 @@ function Hero({ h }) {
               </a>
             </div>
           </div>
-          <a className="button button-text hero-discover reveal" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗</span></a>
+          <a className="button button-text hero-discover reveal" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗︎</span></a>
         </div>
         <div className="hero-visual" role="img" aria-label={h.hero.visualLabel}>
           <div className="hero-aura" aria-hidden="true" />
@@ -475,6 +475,10 @@ function Daily({ h }) {
   }
 
   const current = steps[step]
+  // Um ícone por etapa, os mesmos do app (Oração, Leitura, Estudo,
+  // Reflexão). São desenhos, não caracteres: o "✳" de antes virava um emoji
+  // verde no celular.
+  const StepIcon = STEP_ICONS[step] ?? STEP_ICONS[0]
   return (
     <section className="daily section-pad" id="rotina" aria-labelledby="daily-title">
       <div className="content-width">
@@ -492,7 +496,7 @@ function Daily({ h }) {
                 onClick={() => select(i)} onKeyDown={e => onKeyDown(e, i)}
               >
                 <span className="step-label">{s.tab}</span>
-                <span className="step-chevron" aria-hidden="true">↗</span>
+                <span className="step-chevron" aria-hidden="true">↗︎</span>
               </button>
             ))}
           </div>
@@ -504,13 +508,16 @@ function Daily({ h }) {
                 <div className="panel-dots" aria-hidden="true">{steps.map((_, i) => <i key={i} className={i === step ? 'active' : ''} />)}</div>
               </div>
             </div>
-            <div className="step-visual-art" aria-hidden="true"><div className="step-sun"><span className="step-sun-center">✳</span></div></div>
+            <div className="step-visual-art" aria-hidden="true"><div className="step-sun" /></div>
+            <span className="step-icon" aria-hidden="true" key={step}><StepIcon strokeWidth={1.4} /></span>
           </div>
         </div>
       </div>
     </section>
   )
 }
+
+const STEP_ICONS = [HandHeart, BookOpen, GraduationCap, PenLine]
 
 function CardTitle({ lines }) {
   return <h3>{lines.map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</h3>
@@ -540,8 +547,8 @@ function Features({ h }) {
           </article>
           <article className="feature-card feature-card-sage reveal">
             <div className="audio-illustration" aria-hidden="true">
-              <div className="audio-disc"><span>✳</span></div>
-              <div className="audio-control"><span>◂◂</span><span className="audio-play">▶</span><span>▸▸</span></div>
+              <div className="audio-disc"><span><Headphones size={30} strokeWidth={1.6} /></span></div>
+              <div className="audio-control"><span>◂◂</span><span className="audio-play"><Play size={11} fill="currentColor" strokeWidth={0} /></span><span>▸▸</span></div>
               <div className="audio-wave">{Array.from({ length: 15 }, (_, i) => <i key={i} />)}</div>
             </div>
             <div className="feature-card-copy"><CardTitle lines={f.audio.lines} /><p>{f.audio.desc}</p></div>
@@ -599,7 +606,7 @@ function Pricing({ h }) {
           <article className="price-card price-free reveal">
             <div className="price-main"><h3>{p.free.name}</h3><p><strong>{p.free.price}</strong><span>{p.free.term}</span></p></div>
             <ul className="price-list">{p.free.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
-            <a className="price-button price-button-free" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{p.free.cta}</span><span aria-hidden="true">↗</span></a>
+            <a className="price-button price-button-free" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{p.free.cta}</span><span aria-hidden="true">↗︎</span></a>
           </article>
           <article className="price-card price-premium reveal">
             <div className="price-card-top"><span className="premium-badge">{p.premium.badge}</span></div>
@@ -609,7 +616,7 @@ function Pricing({ h }) {
               <span className="yearly">{p.premium.yearly}</span>
             </div>
             <ul className="price-list">{p.premium.items.map((item, i) => <li key={i}>{item}</li>)}</ul>
-            <a className="price-button price-button-premium" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><span aria-hidden="true">↗</span></a>
+            <a className="price-button price-button-premium" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{h.cta.trial}</span><span aria-hidden="true">↗︎</span></a>
           </article>
         </div>
         <p className="pricing-disclaimer reveal">{p.note}</p>
@@ -650,8 +657,8 @@ function Download({ t, h }) {
             <h3>{d.nowTitle}</h3>
             <p>{t.downloadBody}</p>
             <div className="download-actions">
-              <a className="price-button price-button-premium" href={playUrl} target="_blank" rel="noopener noreferrer"><span>{t.downloadPlayCta}</span><span aria-hidden="true">↗</span></a>
-              <a className="price-button" href="/instalar"><span>{t.downloadCta}</span><span aria-hidden="true">↗</span></a>
+              <a className="price-button price-button-premium" href={playUrl} target="_blank" rel="noopener noreferrer"><span>{t.downloadPlayCta}</span><span aria-hidden="true">↗︎</span></a>
+              <a className="price-button" href="/instalar"><span>{t.downloadCta}</span><span aria-hidden="true">↗︎</span></a>
             </div>
           </article>
           <article className="download-card download-soon reveal">
@@ -731,7 +738,7 @@ function Faq({ t, h }) {
           <p>{f.intro}</p>
           <div id="contato" className="faq-contact-anchor">
             <button type="button" className="faq-contact" aria-expanded={contactOpen} aria-controls="contact-form" onClick={() => setContactOpen(v => !v)}>
-              <span>{f.contact}</span><span aria-hidden="true">{contactOpen ? '×' : '↗'}</span>
+              <span>{f.contact}</span><span aria-hidden="true">{contactOpen ? '×' : '↗︎'}</span>
             </button>
           </div>
           {contactOpen && (
@@ -741,7 +748,7 @@ function Faq({ t, h }) {
                   <CheckCircle2 size={30} aria-hidden="true" />
                   <h3>{t.contactSuccessTitle}</h3>
                   <p>{t.contactSuccessSub}</p>
-                  <button type="button" className="price-button" onClick={() => setSent(false)}><span>{t.contactSendAnother}</span><span aria-hidden="true">↗</span></button>
+                  <button type="button" className="price-button" onClick={() => setSent(false)}><span>{t.contactSendAnother}</span><span aria-hidden="true">↗︎</span></button>
                 </div>
               ) : (
                 <form className="contact-form" onSubmit={handleSubmit}>
@@ -751,7 +758,7 @@ function Faq({ t, h }) {
                   <textarea rows={4} value={message} onChange={e => setMessage(e.target.value)} placeholder={t.contactMessagePlaceholder} aria-label={t.contactMessageLabel} />
                   {error && <p className="form-error" role="alert">{error}</p>}
                   <button type="submit" className="price-button price-button-premium" disabled={sending}>
-                    <span>{sending ? t.contactSending : t.contactSubmitBtn}</span><span aria-hidden="true">↗</span>
+                    <span>{sending ? t.contactSending : t.contactSubmitBtn}</span><span aria-hidden="true">↗︎</span>
                   </button>
                 </form>
               )}
@@ -813,10 +820,10 @@ function Footer({ h }) {
             </div>
             <div>
               <span>{f.find}</span>
-              <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play ↗</a>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{f.email} ↗</a>
-              <a href={appUrl} target="_blank" rel="noopener noreferrer">{f.web} ↗</a>
+              <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play ↗︎</a>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗︎</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{f.email} ↗︎</a>
+              <a href={appUrl} target="_blank" rel="noopener noreferrer">{f.web} ↗︎</a>
             </div>
           </div>
         </div>
@@ -854,7 +861,7 @@ function MobileStickyCta({ h }) {
 
   return (
     <a className={`mobile-sticky-cta ${visible ? 'visible' : ''}`} href={appUrl} target="_blank" rel="noopener noreferrer" tabIndex={visible ? 0 : -1}>
-      <span>{h.cta.trial}</span><span aria-hidden="true">↗</span>
+      <span>{h.cta.trial}</span><span aria-hidden="true">↗︎</span>
     </a>
   )
 }
