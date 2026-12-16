@@ -7,7 +7,7 @@
 
 export const home = {
   pt: {
-    nav: { about: 'O aplicativo', how: 'Como funciona', features: 'Recursos', pricing: 'Planos', cta: 'Começar agora', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', main: 'Navegação principal', mobile: 'Navegação móvel', language: 'Idioma', skip: 'Pular para o conteúdo', home: "Jesus' Corner, início" },
+    nav: { about: 'O aplicativo', how: 'Como funciona', features: 'Recursos', pricing: 'Planos', cta: 'Começar agora', login: 'Entrar', openMenu: 'Abrir menu', closeMenu: 'Fechar menu', main: 'Navegação principal', mobile: 'Navegação móvel', language: 'Idioma', skip: 'Pular para o conteúdo', home: "Jesus' Corner, início" },
     cta: { trial: 'Começar 3 dias grátis', discover: 'Descobrir como funciona' },
     hero: {
       line1: 'Abra espaço', line2: 'para o ', em: 'essencial.',
@@ -87,7 +87,7 @@ export const home = {
   },
 
   en: {
-    nav: { about: 'The app', how: 'How it works', features: 'Features', pricing: 'Plans', cta: 'Get started', openMenu: 'Open menu', closeMenu: 'Close menu', main: 'Main navigation', mobile: 'Mobile navigation', language: 'Language', skip: 'Skip to content', home: "Jesus' Corner, home" },
+    nav: { about: 'The app', how: 'How it works', features: 'Features', pricing: 'Plans', cta: 'Get started', login: 'Log in', openMenu: 'Open menu', closeMenu: 'Close menu', main: 'Main navigation', mobile: 'Mobile navigation', language: 'Language', skip: 'Skip to content', home: "Jesus' Corner, home" },
     cta: { trial: 'Start 3 free days', discover: 'See how it works' },
     hero: {
       line1: 'Make room', line2: 'for what ', em: 'matters.',

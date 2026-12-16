@@ -7,7 +7,7 @@ import { termsContent } from './termsContent'
 import { deleteAccountContent } from './deleteAccountContent'
 import { detectLanguageFromIp } from './langDetect'
 import { submitContactMessage, submitWaitlistSignup } from './lib/supabaseClient'
-import { useAppUrl, usePlayUrl, recordCampaignVisit } from './lib/campaign'
+import { useAppUrl, useLoginUrl, usePlayUrl, recordCampaignVisit } from './lib/campaign'
 
 const LANG_KEY = 'jc_site_lang'
 
@@ -270,6 +270,7 @@ function TwoLine({ first, second }) {
 
 function SiteHeader({ lang, setLang, h }) {
   const appUrl = useAppUrl()
+  const loginUrl = useLoginUrl()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -320,6 +321,7 @@ function SiteHeader({ lang, setLang, h }) {
             <button type="button" className={`lang-btn ${lang === 'pt' ? 'active' : ''}`} aria-pressed={lang === 'pt'} onClick={() => setLang('pt')}>PT</button>
             <button type="button" className={`lang-btn ${lang === 'en' ? 'active' : ''}`} aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
           </div>
+          <a className="nav-login" href={loginUrl} target="_blank" rel="noopener noreferrer">{h.nav.login}</a>
           <a className="nav-cta" href={appUrl} target="_blank" rel="noopener noreferrer">
             <span>{h.nav.cta}</span><span className="cta-arrow" aria-hidden="true">↗︎</span>
           </a>
@@ -333,6 +335,7 @@ function SiteHeader({ lang, setLang, h }) {
       </div>
       <nav className="mobile-menu" id="mobile-menu" aria-label={h.nav.mobile} hidden={!menuOpen}>
         {links.map(([href, label]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+        <a className="mobile-menu-login" href={loginUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{h.nav.login}</a>
         <a href={appUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>{h.nav.cta}</a>
       </nav>
     </header>
