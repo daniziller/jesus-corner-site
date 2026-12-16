@@ -68,6 +68,8 @@ button:focus-visible, a:focus-visible, details:focus-visible, [tabindex]:focus-v
 .lang-btn.active { color: var(--ink); }
 .nav-cta { display: flex; align-items: center; gap: 16px; padding: 12px 13px 12px 19px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; transition: background .25s, transform .25s; }
 .nav-cta:hover { background: var(--orange); transform: translateY(-2px); }
+.nav-login { padding: 12px 18px; border: 1px solid rgba(23,22,20,.22); border-radius: 100px; color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; transition: border-color .25s, color .25s, transform .25s; }
+.nav-login:hover { border-color: var(--orange-deep); color: var(--orange-deep); transform: translateY(-2px); }
 .cta-arrow { border: 1px solid rgba(255,255,255,.23); border-radius: 50%; display: grid; place-items: center; width: 25px; height: 25px; font-size: 16px; font-weight: 400; }
 .menu-toggle { display: none; width: 42px; height: 42px; padding: 10px; background: none; border: 1px solid var(--border); border-radius: 50%; flex-direction: column; justify-content: center; gap: 6px; }
 .menu-toggle span { height: 2px; width: 100%; background: var(--ink); transition: transform .25s; }
@@ -564,6 +566,9 @@ button:focus-visible, a:focus-visible, details:focus-visible, [tabindex]:focus-v
 .language-switch span {display:none;}
 .mobile-menu, .mobile-menu a {border:0;}
 .mobile-menu {gap:5px;min-height:0;}
+.mobile-menu a.mobile-menu-login {font-family:var(--body);text-align:center;font-size:14px;font-weight:700;margin-top:18px;border:1px solid rgba(23,22,20,.28);border-radius:99px;color:var(--ink);}
+.mobile-menu a.mobile-menu-login + a {margin-top:6px;}
+@media (max-width: 560px) { .nav-login { display: none; } }
 .hero {min-height:0;padding:105px 0 34px;}
 .hero-grid {min-height:0;gap:24px;}
 .hero-copy {padding:0;}

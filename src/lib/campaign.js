@@ -57,6 +57,12 @@ export function appUrlFor(code) {
   return CODE_PATTERN.test(String(code ?? '')) ? `${APP_URL}/?c=${code}` : APP_URL
 }
 
+// Botão "Entrar": o app abre direto na tela de login (?entrar=1), em vez
+// das boas-vindas de quem ainda não tem conta.
+export function loginUrlFor(code) {
+  return CODE_PATTERN.test(String(code ?? '')) ? `${APP_URL}/?c=${code}&entrar=1` : `${APP_URL}/?entrar=1`
+}
+
 // O link da loja com o código do anúncio no `referrer`: o Google Play
 // guarda esse texto junto com a instalação e mostra no Play Console
 // (Aquisição), separado por utm_campaign.
@@ -130,6 +136,9 @@ function useCampaignCode() {
 }
 export function useAppUrl() {
   return appUrlFor(useCampaignCode())
+}
+export function useLoginUrl() {
+  return loginUrlFor(useCampaignCode())
 }
 export function usePlayUrl() {
   return playUrlFor(useCampaignCode())
