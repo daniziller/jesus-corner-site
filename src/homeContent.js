@@ -14,7 +14,7 @@ export const home = {
       desc: 'Um tempo só seu com Deus. Bíblia, oração e reflexão em uma rotina leve, possível e feita para a vida real.',
       visualLabel: "Demonstração ilustrativa da tela inicial do Jesus' Corner",
       mockLabel: 'Prévia ilustrativa do aplicativo',
-      startLabel: 'Crie a sua conta', startPoints: ['Um plano de leitura do seu jeito', 'Comece hoje mesmo'], playTop: 'Disponível na', appleTop: 'App Store em breve', appleMain: 'Usar pela web', appleSoonTop: 'Em breve na', webTop: 'No navegador', webMain: 'Usar pela web',
+      startLabel: 'Crie a sua conta', startPoints: ['Um plano de leitura do seu jeito', 'Comece hoje mesmo'], playTop: 'Disponível na', appleTop: 'Baixar na', download: 'Baixar o app', webTop: 'No navegador', webMain: 'Usar pela web',
     },
     phone: {
       hello: 'Bom dia, você', date: 'Um novo dia para recomeçar', percent: '4,2%', bible: 'da Bíblia', yourBible: 'SUA BÍBLIA', chapters: '50 de 1.189 capítulos', progress: 'Um capítulo de cada vez',
@@ -65,7 +65,7 @@ export const home = {
     download: {
       title1: 'Baixe onde quiser.', title2: 'Comece hoje.',
       intro: 'No celular ou no computador, sua leitura continua de onde parou.',
-      nowTitle: 'Web e Android', soonTitle: 'Em breve no iPhone',
+      nowTitle: 'Web e Android', iphoneTitle: 'No iPhone',
     },
     faq: {
       title1: 'Perguntas boas.', title2: 'Respostas simples.',
@@ -74,16 +74,16 @@ export const home = {
         { q: 'Preciso pagar para usar?', a: 'Não. O plano grátis permite ler a Bíblia inteira, seguir um plano de leitura com meta, refletir e acompanhar suas métricas básicas. Sem anúncios.' },
         { q: 'Como funcionam os 3 dias grátis?', a: 'Você experimenta todos os recursos Premium por 3 dias sem cadastrar cartão. Depois disso, o acesso volta ao plano grátis automaticamente. Não há cobrança automática.' },
         { q: 'E se eu perder um dia de leitura?', a: 'Tudo bem. Suas conquistas continuam lá. A meta é semanal, não uma sequência de dias que quebra. Retome quando puder.' },
-        { q: 'Posso usar no celular e no computador?', a: "Sim. O Jesus' Corner funciona na web e no Android pela Google Play. O aplicativo para iPhone chega em breve à App Store." },
+        { q: 'Posso usar no celular e no computador?', a: "Sim. O Jesus' Corner funciona na web, no Android pela Google Play e no iPhone pela App Store." },
         { q: 'Qual a idade mínima para usar?', a: "O Jesus' Corner é destinado exclusivamente a maiores de 18 anos." },
       ],
     },
     closing: {
       title1: 'Um capítulo pode', title2: 'mudar o seu dia.',
       desc: 'Comece hoje. Sem pressa, sem cobrança, com espaço para o que realmente importa.',
-      cta: 'Começar minha jornada', available: 'Disponível na web e no Android. Em breve na App Store.',
+      cta: 'Começar minha jornada', download: 'Baixar o app', available: 'Disponível na web, na Google Play e na App Store.',
     },
-    footer: { explore: 'Explore', find: 'Encontre a gente', faq: 'Perguntas', email: 'E-mail', web: 'Acessar o app', rights: 'Todos os direitos reservados.', privacy: 'Privacidade', terms: 'Termos de uso' },
+    footer: { explore: 'Explore', find: 'Encontre a gente', download: 'Baixar o app', faq: 'Perguntas', email: 'E-mail', web: 'Acessar o app', rights: 'Todos os direitos reservados.', privacy: 'Privacidade', terms: 'Termos de uso' },
   },
 
   en: {
@@ -94,7 +94,7 @@ export const home = {
       desc: 'A moment of your own with God. Scripture, prayer and reflection in a gentle routine that fits real life.',
       visualLabel: "Illustrative preview of the Jesus' Corner home screen",
       mockLabel: 'Illustrative app preview',
-      startLabel: 'Create your account', startPoints: ['A reading plan made your way', 'Start today'], playTop: 'Get it on', appleTop: 'App Store coming soon', appleMain: 'Use on the web', appleSoonTop: 'Coming soon on the', webTop: 'In your browser', webMain: 'Use on the web',
+      startLabel: 'Create your account', startPoints: ['A reading plan made your way', 'Start today'], playTop: 'Get it on', appleTop: 'Download on the', download: 'Download the app', webTop: 'In your browser', webMain: 'Use on the web',
     },
     phone: {
       hello: 'Good morning, you', date: 'A new day to begin again', percent: '4.2%', bible: 'of the Bible', yourBible: 'YOUR BIBLE', chapters: '50 of 1,189 chapters', progress: 'One chapter at a time',
@@ -145,7 +145,7 @@ export const home = {
     download: {
       title1: 'Get it anywhere.', title2: 'Start today.',
       intro: 'On your phone or your computer, your reading picks up where you left off.',
-      nowTitle: 'Web and Android', soonTitle: 'Coming soon to iPhone',
+      nowTitle: 'Web and Android', iphoneTitle: 'On iPhone',
     },
     faq: {
       title1: 'Good questions.', title2: 'Simple answers.',
@@ -154,15 +154,15 @@ export const home = {
         { q: 'Do I have to pay to use it?', a: "No. The free plan lets you read the entire Bible, follow a reading plan with a goal, reflect and see basic metrics. No ads." },
         { q: 'How does the 3-day trial work?', a: 'Try every Premium feature for three days without entering card details. Afterward your account automatically returns to Free. No automatic billing.' },
         { q: 'What if I miss a day?', a: 'That is okay. Your milestones stay. The goal is weekly, not a streak that breaks. Continue when you can.' },
-        { q: 'Can I use it on mobile and desktop?', a: "Yes. Jesus' Corner works on the web and on Android through Google Play. The iPhone app is coming soon to the App Store." },
+        { q: 'Can I use it on mobile and desktop?', a: "Yes. Jesus' Corner works on the web, on Android through Google Play, and on iPhone through the App Store." },
         { q: 'What is the minimum age?', a: "Jesus' Corner is intended for adults age 18 and over." },
       ],
     },
     closing: {
       title1: 'One chapter can', title2: 'change your day.',
       desc: 'Begin today. No rush or pressure, just room for what truly matters.',
-      cta: 'Begin my journey', available: 'Available on the web and Android. Coming soon to the App Store.',
+      cta: 'Begin my journey', download: 'Download the app', available: 'Available on the web, Google Play, and the App Store.',
     },
-    footer: { explore: 'Explore', find: 'Find us', faq: 'FAQ', email: 'Email', web: 'Open the app', rights: 'All rights reserved.', privacy: 'Privacy', terms: 'Terms of use' },
+    footer: { explore: 'Explore', find: 'Find us', download: 'Download the app', faq: 'FAQ', email: 'Email', web: 'Open the app', rights: 'All rights reserved.', privacy: 'Privacy', terms: 'Terms of use' },
   },
 }
