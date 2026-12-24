@@ -6,8 +6,8 @@ import { privacyContent } from './privacyContent'
 import { termsContent } from './termsContent'
 import { deleteAccountContent } from './deleteAccountContent'
 import { detectLanguageFromIp } from './langDetect'
-import { submitContactMessage, submitWaitlistSignup } from './lib/supabaseClient'
-import { useAppUrl, useLoginUrl, usePlayUrl, recordCampaignVisit } from './lib/campaign'
+import { submitContactMessage } from './lib/supabaseClient'
+import { useAppUrl, useLoginUrl, usePlayUrl, useAppStoreUrl, useDownloadUrl, recordCampaignVisit } from './lib/campaign'
 
 const LANG_KEY = 'jc_site_lang'
 
@@ -345,6 +345,8 @@ function SiteHeader({ lang, setLang, h }) {
 function Hero({ h }) {
   const appUrl = useAppUrl()
   const playUrl = usePlayUrl()
+  const appStoreUrl = useAppStoreUrl()
+  const downloadUrl = useDownloadUrl()
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
       <div className="hero-glow" aria-hidden="true" />
@@ -355,9 +357,8 @@ function Hero({ h }) {
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
           {/* "Crie a sua conta": dois convites em lista (sem falar de
-              preço nem de teste) e, abaixo, as duas portas de entrada. A Google Play já tem o app;
-              a App Store ainda está em revisão, então o selo da Apple abre
-              o app pela web. Quando a Apple aprovar, vira link pra loja. */}
+              preço nem de teste) e, abaixo, as portas de entrada: Google Play,
+              App Store e, no computador, o app pela web. */}
           <div className="hero-start reveal">
             <p className="hero-start-title">{h.hero.startLabel}</p>
             <ul className="hero-start-points">
@@ -365,22 +366,18 @@ function Hero({ h }) {
                 <li key={t}><Check size={13} strokeWidth={3} aria-hidden="true" /><span>{t}</span></li>
               ))}
             </ul>
+            {/* Só no celular: um botão que abre a loja certa do aparelho. */}
+            <a className="button button-dark hero-download" href={downloadUrl} target="_blank" rel="noopener noreferrer"><span>{h.hero.download}</span><Arrow /></a>
             <div className="hero-stores">
               <a className="store-badge" href={playUrl} target="_blank" rel="noopener noreferrer">
                 <Play size={19} fill="currentColor" strokeWidth={0} aria-hidden="true" />
                 <span><small>{h.hero.playTop}</small><strong>Google Play</strong></span>
               </a>
-              {/* Celular: só dois selos; o da Apple abre o app pela web. */}
-              <a className="store-badge store-badge-light is-mobile" href={appUrl} target="_blank" rel="noopener noreferrer">
+              <a className="store-badge" href={appStoreUrl} target="_blank" rel="noopener noreferrer">
                 <Apple size={20} aria-hidden="true" />
-                <span><small>{h.hero.appleTop}</small><strong>{h.hero.appleMain}</strong></span>
+                <span><small>{h.hero.appleTop}</small><strong>App Store</strong></span>
               </a>
-              {/* Computador: App Store "em breve" (leva à lista de espera)
-                  e um selo próprio pra usar pela web. */}
-              <a className="store-badge store-badge-soon is-desktop" href="#baixar">
-                <Apple size={20} aria-hidden="true" />
-                <span><small>{h.hero.appleSoonTop}</small><strong>App Store</strong></span>
-              </a>
+              {/* Só no computador: um selo próprio pra usar pela web. */}
               <a className="store-badge store-badge-light is-desktop" href={appUrl} target="_blank" rel="noopener noreferrer">
                 <Globe size={20} aria-hidden="true" />
                 <span><small>{h.hero.webTop}</small><strong>{h.hero.webMain}</strong></span>
@@ -628,25 +625,10 @@ function Pricing({ h }) {
   )
 }
 
-// Web e Google Play no cartão da esquerda (já disponíveis); o da direita é a
-// lista de espera do iPhone, até a App Store aprovar.
+// Web e Google Play no cartão da esquerda; App Store no da direita.
 function Download({ t, h }) {
   const playUrl = usePlayUrl()
-  const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
-
-  async function handleWaitlist(e) {
-    e.preventDefault()
-    if (!email.trim() || status === 'sending') return
-    setStatus('sending')
-    try {
-      await submitWaitlistSignup({ email: email.trim() })
-      setStatus('sent')
-    } catch {
-      setStatus('error')
-    }
-  }
-
+  const appStoreUrl = useAppStoreUrl()
   const d = h.download
   return (
     <section className="download section-pad" id="baixar" aria-labelledby="download-title">
@@ -665,22 +647,11 @@ function Download({ t, h }) {
             </div>
           </article>
           <article className="download-card download-soon reveal">
-            <h3>{d.soonTitle}</h3>
-            <p>{t.waitlistText}</p>
-            {status === 'sent' ? (
-              <p className="form-success" role="status">{t.waitlistSuccess}</p>
-            ) : (
-              <form className="waitlist-form" onSubmit={handleWaitlist}>
-                <input
-                  type="email" required value={email} onChange={e => setEmail(e.target.value)}
-                  placeholder={t.waitlistPlaceholder} aria-label={t.waitlistPlaceholder}
-                />
-                <button type="submit" disabled={status === 'sending'}>
-                  {status === 'sending' ? t.waitlistSending : t.waitlistBtn}
-                </button>
-                {status === 'error' && <p className="form-error" role="alert">{t.waitlistError}</p>}
-              </form>
-            )}
+            <h3>{d.iphoneTitle}</h3>
+            <p>{t.iphoneText}</p>
+            <div className="download-actions">
+              <a className="price-button price-button-premium" href={appStoreUrl} target="_blank" rel="noopener noreferrer"><span>{t.downloadAppStoreCta}</span><span aria-hidden="true">↗︎</span></a>
+            </div>
           </article>
         </div>
       </div>
@@ -787,13 +758,18 @@ function Faq({ t, h }) {
 
 function Closing({ h }) {
   const appUrl = useAppUrl()
+  const downloadUrl = useDownloadUrl()
   const c = h.closing
   return (
     <section className="closing" aria-labelledby="closing-title">
       <div className="closing-content content-width reveal">
         <h2 id="closing-title"><span>{c.title1}</span><br /><em>{c.title2}</em></h2>
         <p>{c.desc}</p>
-        <a className="button button-cream" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{c.cta}</span><Arrow /></a>
+        <div className="closing-actions">
+          <a className="button button-cream" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{c.cta}</span><Arrow /></a>
+          {/* Abre a App Store no iPhone e a Google Play no Android. */}
+          <a className="button button-dark" href={downloadUrl} target="_blank" rel="noopener noreferrer"><span>{c.download}</span><Arrow /></a>
+        </div>
         <div className="closing-availability"><span className="availability-dot" aria-hidden="true" /><span>{c.available}</span></div>
       </div>
     </section>
@@ -803,6 +779,8 @@ function Closing({ h }) {
 function Footer({ h }) {
   const appUrl = useAppUrl()
   const playUrl = usePlayUrl()
+  const appStoreUrl = useAppStoreUrl()
+  const downloadUrl = useDownloadUrl()
   const f = h.footer
   return (
     <footer className="site-footer">
@@ -823,7 +801,9 @@ function Footer({ h }) {
             </div>
             <div>
               <span>{f.find}</span>
+              <a href={downloadUrl} target="_blank" rel="noopener noreferrer">{f.download} ↗︎</a>
               <a href={playUrl} target="_blank" rel="noopener noreferrer">Google Play ↗︎</a>
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">App Store ↗︎</a>
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram ↗︎</a>
               <a href={`mailto:${CONTACT_EMAIL}`}>{f.email} ↗︎</a>
               <a href={appUrl} target="_blank" rel="noopener noreferrer">{f.web} ↗︎</a>

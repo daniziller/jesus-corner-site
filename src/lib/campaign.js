@@ -72,6 +72,23 @@ export function playUrlFor(code) {
   return `${PLAY_URL}&referrer=${encodeURIComponent(`utm_source=jesuscorner&utm_medium=anuncio&utm_campaign=${code}`)}`
 }
 
+// App Store (aprovada em 23/12/2026). O `ct` é o "campaign token" da Apple:
+// aparece no App Store Connect (Análises → Fontes) com as instalações de
+// cada anúncio — o mesmo link que o app usa em /baixar.
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6814018001'
+export function appStoreUrlFor(code) {
+  return CODE_PATTERN.test(String(code ?? '')) ? `${APP_STORE_URL}?ct=${code}` : APP_STORE_URL
+}
+
+// Link geral das lojas (/baixar no app): no iPhone abre a App Store, no
+// Android a Google Play e no computador o app pela web. Com o código do
+// anúncio (?c=), a loja recebe o mesmo código; o `site=1` avisa o /baixar
+// que a visita já foi contada aqui no site, para não contar duas vezes.
+export const DOWNLOAD_URL = `${APP_URL}/baixar`
+export function downloadUrlFor(code) {
+  return CODE_PATTERN.test(String(code ?? '')) ? `${DOWNLOAD_URL}?c=${code}&site=1` : DOWNLOAD_URL
+}
+
 function session() {
   try { return window.sessionStorage } catch { return null }
 }
@@ -142,4 +159,10 @@ export function useLoginUrl() {
 }
 export function usePlayUrl() {
   return playUrlFor(useCampaignCode())
+}
+export function useAppStoreUrl() {
+  return appStoreUrlFor(useCampaignCode())
+}
+export function useDownloadUrl() {
+  return downloadUrlFor(useCampaignCode())
 }
