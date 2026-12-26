@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Check, CheckCircle2, Play, Apple, Globe, HandHeart, BookOpen, GraduationCap, PenLine, Headphones } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { ArrowLeft, Check, CheckCircle2, Play, Apple, Globe } from 'lucide-react'
 import { content } from './content'
 import { home } from './homeContent'
 import { privacyContent } from './privacyContent'
@@ -236,11 +236,10 @@ function HomePage({ lang, setLang, t, h }) {
       <div className="page-grain" aria-hidden="true" />
       <SiteHeader lang={lang} setLang={setLang} h={h} />
       <main id="conteudo">
-        <Hero h={h} />
+        <Hero h={h} lang={lang} />
+        <HowItWorks h={h} lang={lang} />
+        <Showcase h={h} lang={lang} />
         <Story h={h} />
-        <Daily h={h} />
-        <Features h={h} />
-        <Belonging h={h} />
         <Pricing h={h} />
         <Download t={t} h={h} />
         <Faq t={t} h={h} />
@@ -342,7 +341,7 @@ function SiteHeader({ lang, setLang, h }) {
   )
 }
 
-function Hero({ h }) {
+function Hero({ h, lang }) {
   const appUrl = useAppUrl()
   const playUrl = usePlayUrl()
   const appStoreUrl = useAppStoreUrl()
@@ -352,7 +351,7 @@ function Hero({ h }) {
       <div className="hero-glow" aria-hidden="true" />
       <div className="content-width hero-grid">
         <div className="hero-copy">
-          <h1 className="hero-title reveal" id="hero-title">
+          <h1 className="hero-title hero-title-long reveal" id="hero-title">
             <span>{h.hero.line1}</span><br /><span>{h.hero.line2}</span><em>{h.hero.em}</em>
           </h1>
           <p className="hero-description reveal">{h.hero.desc}</p>
@@ -386,44 +385,26 @@ function Hero({ h }) {
           </div>
           <a className="button button-text hero-discover reveal" href="#rotina"><span>{h.cta.discover}</span><span aria-hidden="true">↗︎</span></a>
         </div>
-        <div className="hero-visual" role="img" aria-label={h.hero.visualLabel}>
+        <div className="hero-visual">
           <div className="hero-aura" aria-hidden="true" />
-          <PhoneMock p={h.phone} tabs={h.daily.steps} />
-          <span className="mock-label">{h.hero.mockLabel}</span>
+          <ScreenPhone src={screen('hoje', lang)} alt={h.hero.visualLabel} className="hero-shot" eager />
         </div>
       </div>
     </section>
   )
 }
 
-// Celular desenhado em CSS (não é captura de tela): resume a tela "Hoje".
-function PhoneMock({ p, tabs }) {
+// Telas de verdade do app (public/telas/), capturadas da pré-visualização
+// do app com a persona Diego (as mesmas das lojas), em pt e en.
+function screen(name, lang) {
+  return `/telas/${name}-${lang === 'en' ? 'en' : 'pt'}.webp`
+}
+
+// Uma tela do app dentro de um celular desenhado em CSS.
+function ScreenPhone({ src, alt, className = '', eager = false }) {
   return (
-    <div className="phone-phone" aria-hidden="true">
-      <div className="phone-screen">
-        <div className="phone-status"><span>9:41</span><span className="status-bars"><i /><i /><i /><i /><b /></span></div>
-        <div className="phone-greeting">
-          <div><h2>{p.hello} <span>✺</span></h2><p>{p.date}</p></div>
-          <div className="avatar"><img src="/marca-app.png" alt="" width="32" height="32" /></div>
-        </div>
-        <div className="phone-progress">
-          <div className="phone-ring"><div className="phone-ring-inner"><strong>{p.percent}</strong><small>{p.bible}</small></div></div>
-          <div className="phone-progress-desc"><span>{p.yourBible}</span><strong>{p.chapters}</strong><small>{p.progress}</small></div>
-        </div>
-        <div className="phone-mini-stats">
-          <div><small>{p.weeks}</small><strong>18</strong><small>{p.target}</small></div>
-          <div><small>{p.days}</small><strong>1 <span>{p.of}</span> 4</strong><small>{p.atPace}</small></div>
-          <div><small>{p.books}</small><strong>1</strong><small>{p.complete}</small></div>
-        </div>
-        <div className="phone-plan">
-          <div className="phone-plan-head"><div><small>{p.today}</small><h3>{p.chapter}</h3></div><span>•••</span></div>
-          <div className="phone-task done"><i>✓</i><span>{tabs[0].tab}</span><small>10 min</small></div>
-          <div className="phone-task"><i /><span>{tabs[1].tab}</span><small>15 min</small></div>
-          <div className="phone-task"><i /><span>{tabs[3].tab}</span><small>5 min</small></div>
-          <div className="phone-start">{p.continue} <span>→</span></div>
-        </div>
-        <div className="phone-below"><span>✧</span><div><small>{p.trail}</small><strong>{p.journey}</strong></div><span>→</span></div>
-      </div>
+    <div className={`shot-phone ${className}`}>
+      <img src={src} alt={alt} width="390" height="844" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </div>
   )
 }
@@ -444,151 +425,79 @@ function Story({ h }) {
   )
 }
 
-// As quatro etapas do dia em abas: clicar (ou usar as setas do teclado)
-// troca o painel ao lado.
-function Daily({ h }) {
-  const [step, setStep] = useState(0)
-  const tabRefs = useRef([])
-  const panelRef = useRef(null)
-  const steps = h.daily.steps
-  const ids = ['tab-prayer', 'tab-reading', 'tab-study', 'tab-reflection']
-
-  function select(index, focus) {
-    setStep(index)
-    if (focus) tabRefs.current[index]?.focus()
-    const panel = panelRef.current
-    if (panel?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      panel.animate([{ opacity: 0.65, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 440, easing: 'cubic-bezier(.22,1,.36,1)' })
-    }
-  }
-
-  function onKeyDown(event, i) {
-    const last = steps.length - 1
-    let next = null
-    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = i === last ? 0 : i + 1
-    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = i === 0 ? last : i - 1
-    if (event.key === 'Home') next = 0
-    if (event.key === 'End') next = last
-    if (next === null) return
-    event.preventDefault()
-    select(next, true)
-  }
-
-  const current = steps[step]
-  // Um ícone por etapa, os mesmos do app (Oração, Leitura, Estudo,
-  // Reflexão). São desenhos, não caracteres: o "✳" de antes virava um emoji
-  // verde no celular.
-  const StepIcon = STEP_ICONS[step] ?? STEP_ICONS[0]
+// Como funciona: três passos, cada um com a tela de verdade.
+function HowItWorks({ h, lang }) {
+  const c = h.how
   return (
-    <section className="daily section-pad" id="rotina" aria-labelledby="daily-title">
+    <section className="how section-pad" id="rotina" aria-labelledby="how-title">
       <div className="content-width">
         <div className="section-title-row reveal">
-          <h2 className="display-title" id="daily-title"><TwoLine first={h.daily.title1} second={h.daily.title2} /></h2>
-          <p>{h.daily.intro}</p>
+          <h2 className="display-title" id="how-title"><TwoLine first={c.title1} second={c.title2} /></h2>
+          <p className="section-intro">{c.intro}</p>
         </div>
-        <div className="steps-stage reveal">
-          <div className="steps-nav" role="tablist" aria-label={h.daily.tablist}>
-            {steps.map((s, i) => (
-              <button
-                key={ids[i]} id={ids[i]} type="button" role="tab" ref={el => { tabRefs.current[i] = el }}
-                className={`step-tab ${i === step ? 'is-active' : ''}`} aria-controls="step-panel"
-                aria-selected={i === step} tabIndex={i === step ? 0 : -1}
-                onClick={() => select(i)} onKeyDown={e => onKeyDown(e, i)}
-              >
-                <span className="step-label">{s.tab}</span>
-                <span className="step-chevron" aria-hidden="true">↗︎</span>
-              </button>
-            ))}
-          </div>
-          <div className="step-panel" id="step-panel" role="tabpanel" tabIndex={0} aria-labelledby={ids[step]} data-step={step} ref={panelRef}>
-            <div className="step-panel-content">
-              <h3>{current.title}<br /><em>{current.em}</em></h3>
-              <p>{current.description}</p>
-              <div className="step-panel-bottom">
-                <div className="panel-dots" aria-hidden="true">{steps.map((_, i) => <i key={i} className={i === step ? 'active' : ''} />)}</div>
+        <ol className="how-steps">
+          {c.steps.map((step, i) => (
+            <li className="how-step reveal" key={step.img}>
+              <div className={`how-visual ${step.wide ? 'is-wide' : ''}`}>
+                {step.wide
+                  ? <img className="how-crop" src={screen(step.img, lang)} alt={step.alt} width="370" height="310" loading="lazy" decoding="async" />
+                  : <ScreenPhone src={screen(step.img, lang)} alt={step.alt} className="how-shot" />}
               </div>
-            </div>
-            <div className="step-visual-art" aria-hidden="true"><div className="step-sun" /></div>
-            <span className="step-icon" aria-hidden="true" key={step}><StepIcon strokeWidth={1.4} /></span>
-          </div>
-        </div>
+              <div className="how-copy">
+                <span className="how-num" aria-hidden="true">{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
 }
 
-const STEP_ICONS = [HandHeart, BookOpen, GraduationCap, PenLine]
-
-function CardTitle({ lines }) {
-  return <h3>{lines.map((line, i) => <span key={i}>{i > 0 && <br />}{line}</span>)}</h3>
-}
-
-function Features({ h }) {
-  const f = h.features
+// O que o app faz: um bloco por recurso, alternando texto e tela. Os pagos
+// levam só uma etiqueta discreta "Premium" — quem explica grátis × Premium
+// é a seção de planos.
+function Showcase({ h, lang }) {
+  const c = h.showcase
   return (
-    <section className="features section-pad" id="recursos" aria-labelledby="features-title">
+    <section className="showcase section-pad" id="recursos" aria-labelledby="showcase-title">
       <div className="content-width">
-        <div className="features-heading reveal">
-          <h2 className="display-title" id="features-title"><TwoLine first={f.title1} second={f.title2} /></h2>
-          <p>{f.intro}</p>
+        <div className="section-title-row reveal">
+          <h2 className="display-title" id="showcase-title"><TwoLine first={c.title1} second={c.title2} /></h2>
+          <p className="section-intro">{c.intro}</p>
         </div>
-        <div className="feature-grid">
-          <article className="feature-card feature-card-large reveal">
-            <div className="reading-illustration" aria-hidden="true">
-              <div className="reading-top"><span>‹</span><span>{f.reading.book}</span><span>•••</span></div>
-              <div className="reading-paper">
-                <span className="reading-tag">{f.reading.tag}</span>
-                <p>{f.reading.verse}</p>
-                <div className="reading-lines"><i /><i /><i /><i /></div>
-                <span className="reading-orange-line" />
+        <div className="showcase-list">
+          {c.items.map((item, i) => (
+            <article className={`showcase-item reveal ${i % 2 ? 'is-flipped' : ''}`} key={item.kicker}>
+              <div className="showcase-copy">
+                <p className="showcase-kicker">
+                  <span>{item.kicker}</span>
+                  {item.premium && <span className="premium-tag">{c.premium}</span>}
+                </p>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
               </div>
-            </div>
-            <div className="feature-card-copy"><CardTitle lines={f.reading.lines} /><p>{f.reading.desc}</p></div>
-          </article>
-          <article className="feature-card feature-card-sage reveal">
-            <div className="audio-illustration" aria-hidden="true">
-              <div className="audio-disc"><span><Headphones size={30} strokeWidth={1.6} /></span></div>
-              <div className="audio-control"><span>◂◂</span><span className="audio-play"><Play size={11} fill="currentColor" strokeWidth={0} /></span><span>▸▸</span></div>
-              <div className="audio-wave">{Array.from({ length: 15 }, (_, i) => <i key={i} />)}</div>
-            </div>
-            <div className="feature-card-copy"><CardTitle lines={f.audio.lines} /><p>{f.audio.desc}</p></div>
-          </article>
-          <article className="feature-card feature-card-peach reveal">
-            <div className="growth-illustration" aria-hidden="true">
-              <div className="growth-orbit three" />
-              <span className="growth-center">12</span>
-              <span className="growth-float growth-float-1">✦</span>
-              <span className="growth-float growth-float-2">✦</span>
-            </div>
-            <div className="feature-card-copy"><CardTitle lines={f.growth.lines} /><p>{f.growth.desc}</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Belonging({ h }) {
-  const appUrl = useAppUrl()
-  const b = h.belonging
-  const symbols = ['✦', '◉', '✧']
-  return (
-    <section className="belonging section-pad" id="comunidade" aria-labelledby="belonging-title">
-      <div className="content-width belonging-grid">
-        <div className="belonging-left reveal">
-          <h2 className="display-title" id="belonging-title"><TwoLine first={b.title1} second={b.title2} /></h2>
-          <p>{b.desc}</p>
-          <a className="button button-light" href={appUrl} target="_blank" rel="noopener noreferrer"><span>{b.cta}</span><Arrow /></a>
-        </div>
-        <div className="community-art reveal" aria-hidden="true">
-          <div className="community-ellipse c-e3" />
-          <div className="community-core"><img src="/marca-branca.png" alt="" width="120" height="100" /></div>
-          {b.pills.map((pill, i) => (
-            <div key={i} className={`community-pill cp-${i + 1}`}><span>{symbols[i]}</span><span>{pill}</span></div>
+              <div className="showcase-visual">
+                {item.ask ? <AskExample ex={c.askExample} /> : <ScreenPhone src={screen(item.img, lang)} alt={item.alt} className="showcase-shot" />}
+              </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
+  )
+}
+
+// Exemplo de pergunta sobre um versículo (ilustração, marcada como exemplo).
+function AskExample({ ex }) {
+  return (
+    <div className="ask-card">
+      <span className="ask-label">{ex.label} · {ex.verse}</span>
+      <p className="ask-question">{ex.question}</p>
+      <p className="ask-answer">{ex.answer}</p>
+    </div>
   )
 }
 
@@ -844,7 +753,7 @@ function MobileStickyCta({ h }) {
 
   return (
     <a className={`mobile-sticky-cta ${visible ? 'visible' : ''}`} href={appUrl} target="_blank" rel="noopener noreferrer" tabIndex={visible ? 0 : -1}>
-      <span>{h.cta.trial}</span><span aria-hidden="true">↗︎</span>
+      <span>{h.cta.start}</span><span aria-hidden="true">↗︎</span>
     </a>
   )
 }

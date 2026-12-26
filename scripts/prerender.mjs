@@ -26,7 +26,7 @@ const ROUTES = [
     path: '/',
     outFile: 'index.html',
     title: "Jesus' Corner — App de leitura bíblica e oração guiada",
-    description: "Jesus' Corner — um tempo só seu com Deus. Leia a Bíblia inteira no seu ritmo, com plano de leitura com meta, oração guiada, estudo e reflexão em uma rotina leve. Comece de graça — Premium por R$29,90/mês ou R$299,90/ano, com 3 dias grátis sem cartão.",
+    description: "Leia a Bíblia inteira no seu ritmo. Você diz quanto tempo tem por dia e o Jesus' Corner monta o plano, mostra o que ler hoje, guia sua oração e lê com você. No iPhone, no Android e na web.",
   },
   {
     path: '/instalar',
